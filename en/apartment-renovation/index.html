@@ -115,6 +115,25 @@
 .renovation-planner { margin-bottom: 2rem; }
 #remondiplaan { scroll-margin-top: 5rem; }
 #transfer-estimate[hidden] { display: none; }
+
+/* Apartment service hero and published price comparison. */
+.apartment-page #main > header { text-align:left; background-position:center 55%; padding:clamp(5rem,10vw,9rem) max(6vw,calc((100vw - 64rem)/2)) 3rem; background-image:linear-gradient(95deg,rgba(13,32,31,.94),rgba(13,32,31,.77) 50%,rgba(13,32,31,.28)),url("/images/parketi-paigaldus-tallinn-renoveerikodu-elutuba.jpeg.optimized.webp"); }
+.apartment-page #main > header h1 { margin:0 0 .7em; max-width:18ch; text-transform:none; letter-spacing:.01em; font-size:clamp(2rem,4.2vw,4rem); line-height:1.07; }
+.apartment-page #main > header p { margin-left:0; max-width:48ch; }
+.apartment-page #main > header .apartment-hero-actions { justify-content:flex-start; margin-left:0; }
+.apartment-page .service-shortcuts { display:flex; flex-wrap:wrap; gap:.3rem 1.5rem; border-top:1px solid #ffffff66; margin-top:1.75rem; padding-top:.5rem; }
+.apartment-page .service-shortcuts a { display:inline-flex; align-items:center; min-height:44px; color:white; font-size:.94rem; }
+.apartment-page .package-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:1rem 0; }
+.apartment-page .package-list > div { padding:1.25rem; border:1px solid #cadaD4; border-top:4px solid #287665; background:#f4f8f6; border-radius:4px; }
+.apartment-page .package-list dt { min-height:3em; font-weight:600; }
+.apartment-page .package-list dd { margin:.6em 0 0; font-size:1.45em; font-weight:700; color:#194f43; }
+@media(max-width:736px) {
+ .apartment-page #main > header { padding:5rem 1.25rem 2rem; }
+ .apartment-page .package-list { grid-template-columns:1fr; gap:.6rem; }
+ .apartment-page .package-list > div { display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+ .apartment-page .package-list dt { min-height:0; }
+ .apartment-page .package-list dd { margin:0; font-size:1.1em; flex-shrink:0; }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -366,9 +385,10 @@
 <article id="main">
 <header>
 <h1>Apartment renovation in Tallinn and Harju County</h1>
-<p>RK Meistrid OÜ carries out apartment renovation under the Renoveeri Kodu brand. We coordinate the agreed work, from a refresh to a complete renovation.</p>
+<p>Under the Renoveeri Kodu brand, RK Meistrid OÜ provides apartment refreshes and complete renovations in Tallinn and Harju County. Choose the scope, explore prices and prepare your enquiry.</p>
 <div class="apartment-hero-actions"><a class="button" href="#remondiplaan">Plan your renovation</a><a href="#hinnaparing" class="button primary">Request a free quote</a><a href="tel:+37255515783" class="button">Call 5551 5783</a></div>
 <p class="apartment-hero-note">Three-year warranty on work carried out by the company, subject to the agreed terms.</p>
+<nav class="service-shortcuts" aria-label="Page sections"><a href="#hind">Renovation prices</a><a href="#kalkulaator">Estimate your work</a><a href="#projektid">Projects in Tallinn</a></nav>
 </header>
 <section class="wrapper style5">
 <div class="inner">
@@ -448,8 +468,14 @@
 <p>We prepare the schedule for the specific scope of work. Material lead times, drying and circumstances discovered during demolition may affect it. We discuss possible changes with you.</p>
 </section>
 <section aria-labelledby="hind">
-<h2 id="hind">Apartment renovation cost</h2>
-<p>According to the RK Meistrid OÜ price list, a one-room refresh starts at €2,900, a complete bathroom renovation at €4,900 and whole-apartment interior finishing at €8,900. These are sample packages. The quote confirms scope, materials and VAT treatment.</p>
+<h2 id="hind">Apartment renovation costs in Tallinn</h2>
+<h3>Sample starting prices</h3>
+<dl class="package-list">
+<div><dt>One-room apartment refresh</dt><dd>From €2,900</dd></div>
+<div><dt>Complete bathroom renovation</dt><dd>From €4,900</dd></div>
+<div><dt>Whole-apartment interior finishing</dt><dd>From €8,900</dd></div>
+</dl>
+<p>These sample packages from RK Meistrid OÜ help compare scopes. The final quote specifies materials, preparation and VAT.</p>
 <p>Apartment renovation cost cannot be reliably calculated from floor area alone. Apartments of the same size may need either new finishes or removal of old fittings, substrate restoration and updates to building services.</p>
 <ul>
 <li><strong>Apartment size and condition:</strong> floor area, number of rooms and condition of existing substrates.</li>
