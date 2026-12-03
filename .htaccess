@@ -39,6 +39,14 @@ RewriteBase /
 # Retired parquet case study now points to the service page.
 RewriteRule ^parketi-paigaldus-tallinn-korter(?:\.html)?/?$ https://www.renoveerikodu.ee/parketipaigaldus [R=301,L,NE]
 
+# Normalize the apartment service directories before generic host or extension redirects.
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^korteri-remont(?:\.html)?$ https://www.renoveerikodu.ee/korteri-remont/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^en/apartment-renovation(?:\.html)?$ https://www.renoveerikodu.ee/en/apartment-renovation/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^ru/remont-kvartir(?:\.html)?$ https://www.renoveerikodu.ee/ru/remont-kvartir/ [R=301,L,NE]
+
 # Force homepage variants to the clean root URL.
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
 RewriteCond %{THE_REQUEST} \s/+index\.(html|php)[\s?] [NC]

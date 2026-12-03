@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 
 function engine(language='et') {
   const window={RenoveeriI18n:{language}};
@@ -77,8 +78,17 @@ test('non-load-bearing demolition is distinguished from structural questions',()
 test('jobs with no published prices are handed over without legacy prices',()=>{const e=engine();assert.match(ask(e,'tapeetimine 20 m²'),/puudub ühikuhind/);assert.match(ask(e,'katuse ehitus 90 m²'),/puudub ühikuhind/);});
 test('all public language pages load the shared assistant in order without AI labels',()=>{
   const routes=JSON.parse(fs.readFileSync('scripts/i18n/routes.json','utf8'));
+  const uploaded=JSON.parse(fs.readFileSync('scripts/seo-upload-exceptions.json','utf8'));
   for(const route of routes)for(const language of ['et','en','ru']){
     const file=language==='et'?route.source:route[language].endsWith('/')?route[language].slice(1)+'index.html':route[language].slice(1)+'.html';
-    const html=fs.readFileSync(file,'utf8');assert.ok(html.indexOf('renoveeri-support.js')<html.indexOf('renoveeri-ai-chat.js'),file);assert.ok(html.includes('renoveeri-support.js'),file);assert.doesNotMatch(html,/<b>AI:<\/b>/,file);
+    const html=fs.readFileSync(file,'utf8');
+    // The existing upload exception protects the owner's exact portfolio HTML.
+    const protectedUpload = file === uploaded.file
+      && createHash('sha256').update(fs.readFileSync(file)).digest('hex') === uploaded.sha256;
+    if (!protectedUpload) {
+      assert.ok(html.includes('renoveeri-support.js'), file);
+      assert.ok(html.indexOf('renoveeri-support.js') < html.indexOf('renoveeri-ai-chat.js'), file);
+      assert.doesNotMatch(html, /<b>AI:<\/b>/, file);
+    }
   }
 });
