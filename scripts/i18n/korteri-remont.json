@@ -802,5 +802,57 @@
   "· alates 5 €/m": [
     "· from €5/linear m",
     "· от 5 €/пог. м"
+  ],
+  "Planeeri remonti": [
+    "Plan your renovation",
+    "Спланировать ремонт"
+  ],
+  "Millist remonti plaanid?": [
+    "What kind of renovation are you planning?",
+    "Какой ремонт вы планируете?"
+  ],
+  "Värskendan seinu või põrandat": [
+    "Refresh walls or floors",
+    "Обновить стены или пол"
+  ],
+  "Mõõda värvitavad seinad ja uue põrandakatte pind eraldi. Kalkulaatoris saad valida tööd ja lisada tulemuse oma päringule.": [
+    "Measure the paintable walls and the new flooring separately. Choose the work in the calculator and add the estimate to your enquiry.",
+    "Отдельно измерьте площадь стен под покраску и нового напольного покрытия. Выберите работы в калькуляторе и добавьте расчёт в запрос."
+  ],
+  "Arvuta valitud tööde hind": [
+    "Estimate selected work",
+    "Рассчитать выбранные работы"
+  ],
+  "Renoveerin tervet korterit": [
+    "Renovate the whole apartment",
+    "Отремонтировать всю квартиру"
+  ],
+  "Alusta tööde järjekorrast. Kirjelda päringus, millised ruumid remonti vajavad ja kas plaanid muuta torustikku, elektrit või ruumijaotust.": [
+    "Start with the sequence of work. Tell us which rooms need renovation and whether you plan to change the plumbing, wiring or layout.",
+    "Начните с последовательности работ. Укажите в запросе комнаты и планируемые изменения водопровода, электрики или планировки."
+  ],
+  "Vaata tööde järjekorda": [
+    "Explore the work stages",
+    "Посмотреть этапы работ"
+  ],
+  "Koosta hinnapäring": [
+    "Prepare an enquiry",
+    "Подготовить запрос"
+  ],
+  "Soovin näha tehtud töid": [
+    "See completed work",
+    "Посмотреть выполненные работы"
+  ],
+  "Vaata vannitoa plaatimise ja LED-valgustuse näiteid ning kirjelda, millist tulemust oma kodus soovid.": [
+    "Explore bathroom tiling and LED lighting projects and describe the result you want at home.",
+    "Посмотрите примеры облицовки ванной и монтажа LED-освещения и опишите желаемый результат."
+  ],
+  "Vaata projektinäiteid": [
+    "View project examples",
+    "Посмотреть примеры"
+  ],
+  "Lisa arvutus hinnapäringule": [
+    "Add estimate to enquiry",
+    "Добавить расчёт в запрос"
   ]
 }

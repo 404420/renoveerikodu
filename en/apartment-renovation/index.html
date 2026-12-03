@@ -112,6 +112,9 @@
 #renovation-estimate { display: block; min-height: 3.5em; margin-top: .75rem; font-weight: 600; }
 .apartment-page dt { font-weight: 700; }
 .apartment-page dd { margin: 0 0 1em; }
+.renovation-planner { margin-bottom: 2rem; }
+#remondiplaan { scroll-margin-top: 5rem; }
+#transfer-estimate[hidden] { display: none; }
 </style>
 <script type="application/ld+json">
 {
@@ -364,11 +367,17 @@
 <header>
 <h1>Apartment renovation in Tallinn and Harju County</h1>
 <p>RK Meistrid OÜ carries out apartment renovation under the Renoveeri Kodu brand. We coordinate the agreed work, from a refresh to a complete renovation.</p>
-<div class="apartment-hero-actions"><a href="#hinnaparing" class="button primary">Request a free quote</a><a href="tel:+37255515783" class="button">Call 5551 5783</a></div>
+<div class="apartment-hero-actions"><a class="button" href="#remondiplaan">Plan your renovation</a><a href="#hinnaparing" class="button primary">Request a free quote</a><a href="tel:+37255515783" class="button">Call 5551 5783</a></div>
 <p class="apartment-hero-note">Three-year warranty on work carried out by the company, subject to the agreed terms.</p>
 </header>
 <section class="wrapper style5">
 <div class="inner">
+<section aria-labelledby="remondiplaan" class="renovation-planner">
+<h2 id="remondiplaan">What kind of renovation are you planning?</h2>
+<details><summary>Refresh walls or floors</summary><p>Measure the paintable walls and the new flooring separately. Choose the work in the calculator and add the estimate to your enquiry.</p><p><a href="#kalkulaator">Estimate selected work</a></p></details>
+<details><summary>Renovate the whole apartment</summary><p>Start with the sequence of work. Tell us which rooms need renovation and whether you plan to change the plumbing, wiring or layout.</p><p><a href="#protsess">Explore the work stages</a> · <a href="#hinnaparing">Prepare an enquiry</a></p></details>
+<details><summary>See completed work</summary><p>Explore bathroom tiling and LED lighting projects and describe the result you want at home.</p><p><a href="#projektid">View project examples</a></p></details>
+</section>
 <ul class="apartment-trust" aria-label="Benefits of the service">
 <li>3-year warranty on work carried out by the company, subject to the agreed terms</li>
 <li>Tallinn and Harju County</li>
@@ -467,6 +476,7 @@
 <button class="button" type="submit">Calculate starting price</button>
 </fieldset>
 <output id="renovation-estimate" role="status" aria-live="polite" data-empty-et="Sisesta vähemalt ühe töö kogus." data-empty-en="Enter a quantity for at least one task." data-empty-ru="Укажите объём хотя бы одного вида работ." data-prefix-et="Valitud tööd alates" data-prefix-en="Selected work from" data-prefix-ru="Выбранные работы от"></output>
+<button type="button" id="transfer-estimate" class="button" hidden>Add estimate to enquiry</button>
 </form>
 <noscript><p>To estimate a starting price, multiply each selected quantity by its listed unit price and add the amounts.</p></noscript>
 </section>
@@ -570,6 +580,6 @@
 <script defer src="/assets/js/renoveeri-support.js?v=20261016"></script>
 <script defer src="/assets/js/renoveeri-ai-chat.js?v=20261016"></script>
 <nav class="apartment-mobile-actions" aria-label="Quick contact"><a href="tel:+37255515783">Call</a><a href="#hinnaparing">Request a quote</a></nav>
-<script defer src="/assets/js/renovation-calculator.js?v=20261203"></script>
+<script defer src="/assets/js/renovation-calculator.js?v=20261203b"></script>
 </body>
 </html>
