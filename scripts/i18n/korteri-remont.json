@@ -586,5 +586,221 @@
   "© RK Meistrid OÜ · Renoveeri Kodu": [
     "© RK Meistrid OÜ · Renoveeri Kodu",
     "© RK Meistrid OÜ · Renoveeri Kodu"
+  ],
+  "Korteri remont Tallinnas | Renoveeri Kodu": [
+    "Apartment renovation in Tallinn | Renoveeri Kodu",
+    "Ремонт квартир в Таллинне | Renoveeri Kodu"
+  ],
+  "Korteri remont Tallinnas ja Harjumaal. Võrdle tööde alghindu, arvuta valitud tööde eelarve ja küsi RK Meistrid OÜ-lt pakkumist.": [
+    "Apartment renovation in Tallinn and Harju County. Compare starting prices, estimate selected work and request a quote from RK Meistrid OÜ.",
+    "Ремонт квартир в Таллинне и Харьюмаа. Сравните начальные цены, рассчитайте стоимость выбранных работ и запросите смету у RK Meistrid OÜ."
+  ],
+  "Renoveeri Kodu nime all teeb korteriremonti RK Meistrid OÜ. Korraldame kokkulepitud tööd värskendusremondist täisremondini.": [
+    "RK Meistrid OÜ carries out apartment renovation under the Renoveeri Kodu brand. We coordinate the agreed work, from a refresh to a complete renovation.",
+    "Ремонт квартир под брендом Renoveeri Kodu выполняет RK Meistrid OÜ. Мы организуем согласованные работы, от косметического до полного ремонта."
+  ],
+  "RK Meistrid OÜ hinnakirja järgi algab ühetoalise korteri värskendus 2 900 eurost, vannitoa tervikremont 4 900 eurost ja kogu korteri siseviimistlus 8 900 eurost. Need on näidispaketid. Tööde täpne ulatus, materjalid ja käibemaksu käsitlus selguvad pakkumises.": [
+    "According to the RK Meistrid OÜ price list, a one-room refresh starts at €2,900, a complete bathroom renovation at €4,900 and whole-apartment interior finishing at €8,900. These are sample packages. The quote confirms scope, materials and VAT treatment.",
+    "По прайс-листу RK Meistrid OÜ косметический ремонт однокомнатной квартиры стоит от 2 900 €, полный ремонт ванной — от 4 900 €, внутренняя отделка всей квартиры — от 8 900 €. Это примеры пакетов. Объём работ, материалы и порядок учёта НДС уточняются в предложении."
+  ],
+  "Korteri remondi kalkulaator": [
+    "Apartment renovation calculator",
+    "Калькулятор ремонта квартиры"
+  ],
+  "Sisesta iga valitud töö tegelik pindala või pikkus. Värvimiseks mõõda värvitav pind ja liistude jaoks paigalduspikkus. Tulemus liidab valitud tööde alghinnad; materjalid, ettevalmistus, muud tööd ja käibemaks täpsustatakse pakkumises.": [
+    "Enter the actual area or length for each selected task. Measure the surface to be painted and the length of skirting to be fitted. The result adds the starting prices of selected work. The quote confirms materials, preparation, other work and VAT.",
+    "Укажите площадь или длину для каждого выбранного вида работ. Для покраски измерьте окрашиваемую поверхность, для плинтуса — длину монтажа. Результат суммирует начальные цены выбранных работ. Материалы, подготовка, другие работы и НДС уточняются в предложении."
+  ],
+  "Tööde kogused ja ühikute alghinnad": [
+    "Quantities and starting unit prices",
+    "Объёмы работ и начальные цены за единицу"
+  ],
+  "Arvuta alghind": [
+    "Calculate starting price",
+    "Рассчитать начальную стоимость"
+  ],
+  "Alghinna leidmiseks korruta iga valitud töö kogus toodud ühikuhinnaga ja liida summad.": [
+    "To estimate a starting price, multiply each selected quantity by its listed unit price and add the amounts.",
+    "Чтобы оценить начальную стоимость, умножьте объём каждого выбранного вида работ на его цену за единицу и сложите суммы."
+  ],
+  "Korteri remondi planeerimine Tallinna linnaosades": [
+    "Planning apartment renovation in Tallinn districts",
+    "Планирование ремонта квартир в районах Таллинна"
+  ],
+  "Mustamäe ja Lasnamäe": [
+    "Mustamäe and Lasnamäe",
+    "Мустамяэ и Ласнамяэ"
+  ],
+  "Paneelmajas täpsusta enne planeeringu muutmist, millised seinad on kandvad. Vannitoa puhul küsi ühistult, kas veepüstikute vahetus on juba tehtud või plaanis.": [
+    "In a panel building, identify load-bearing walls before changing the layout. For bathroom work, ask the association whether shared water risers have been replaced or are scheduled for replacement.",
+    "В панельном доме перед перепланировкой уточните, какие стены несущие. Перед ремонтом ванной спросите у товарищества, заменены ли общие стояки и планируется ли их замена."
+  ],
+  "Põhja-Tallinn ja Kesklinn": [
+    "Põhja-Tallinn and the city centre",
+    "Пыхья-Таллинн и Кесклинн"
+  ],
+  "Kui kodu asub Kalamaja või Kesklinna vanemas majas, uuri enne põrandakatte valimist põranda kihte, niiskust ja heliisolatsiooni. Akende või välisuste muutmise eel kontrolli hoone kaitse- või miljöötingimusi.": [
+    "For an older home in Kalamaja or the city centre, assess the floor build-up, moisture and sound insulation before choosing the finish. Check property-specific heritage or conservation conditions before changing windows or exterior doors.",
+    "В старом доме в Каламая или центре перед выбором покрытия проверьте конструкцию пола, влажность и звукоизоляцию. Перед заменой окон или наружных дверей уточните требования по охране здания и исторической среды."
+  ],
+  "Kui korter asub Väike-Õismäe kõrgemas majas, lepi enne tarneid kokku lifti kasutus ja trepikoja kaitse. Mõõda lift ja ukseavad enne suurte plaatide või pikkade põrandalaudade tellimist.": [
+    "For an apartment in a taller building in Väike-Õismäe, arrange lift access and protection for common areas before delivery. Measure the lift and doorways before ordering large tiles or long floorboards.",
+    "В многоэтажном доме в Вяйке-Ыйсмяэ заранее согласуйте использование лифта и защиту общих зон. Измерьте лифт и дверные проёмы до заказа крупной плитки или длинных досок."
+  ],
+  "Haabersti": [
+    "Haabersti",
+    "Хааберсти"
+  ],
+  "Ettevõtte avaldatud tööde näited aitavad planeerida märgruumi ja valgustuse ettevalmistust.": [
+    "These published examples show what to plan for when preparing wet rooms and lighting.",
+    "Опубликованные примеры работ помогают спланировать подготовку ванной комнаты и освещения."
+  ],
+  "Vaata kõiki tehtud töid": [
+    "See all completed work",
+    "Посмотреть все выполненные работы"
+  ],
+  "LED-valgustuse paigaldus Tallinnas": [
+    "LED lighting installation in Tallinn",
+    "Монтаж LED-освещения в Таллинне"
+  ],
+  "Näites on dokumenteeritud paigaldatud valguslahendus. Töö kirjeldus selgitab, kuidas valida profiili ja jätta toiteplokk hoolduseks ligipääsetavaks enne viimistluse sulgemist.": [
+    "The example documents a completed lighting installation and explains how to select a profile and keep the power supply accessible before closing up the finishes.",
+    "В примере показано смонтированное освещение. Описание объясняет, как подобрать профиль и оставить доступ к блоку питания до завершения отделки."
+  ],
+  "Mida tuleks enne lammutust korteriühistuga arutada?": [
+    "What should I discuss with the apartment association before demolition?",
+    "Что обсудить с квартирным товариществом до демонтажа?"
+  ],
+  "Täpsusta mürarikaste tööde ajad, jäätmete väljavedu ja ühiskasutatavate pindade kaitse. Kui töö puudutab kandvaid konstruktsioone või hoone ühiseid tehnosüsteeme, selgita enne töö tellimist koos ühistu ja spetsialistiga välja vajalikud kooskõlastused ning dokumendid.": [
+    "Confirm noisy work hours, waste removal and protection for common areas. For work affecting load-bearing structures or shared building systems, establish the required approvals and documents with the association and a specialist before commissioning work.",
+    "Уточните часы шумных работ, вывоз отходов и защиту общих зон. Если работы затрагивают несущие конструкции или общие инженерные системы, до заказа работ выясните у товарищества и специалиста, какие нужны согласования и документы."
+  ],
+  "Kuidas dokumenteerida hiljem kaetavad tööd?": [
+    "How should work that will be covered be documented?",
+    "Как документировать скрытые работы?"
+  ],
+  "Lepi enne töö algust kokku, millal kontrollitakse hüdroisolatsiooni, torustikku ja kaablite asukohti ning millised fotod või kontrollaktid üleandmisel saad. Pildista ühendused ja läbiviigud enne nende katmist.": [
+    "Agree before work starts when waterproofing, pipework and cable positions will be checked and which photos or inspection records will be handed over. Photograph connections and penetrations before they are covered.",
+    "До начала ремонта согласуйте, когда проверят гидроизоляцию, трубы и расположение кабелей и какие фотографии или акты вы получите при сдаче. Сфотографируйте соединения и проходы коммуникаций до их закрытия."
+  ],
+  "Korteri remont Tallinnas ja Harjumaal": [
+    "Apartment renovation in Tallinn and Harju County",
+    "Ремонт квартир в Таллинне и Харьюмаа"
+  ],
+  "Küsi tasuta pakkumist": [
+    "Request a free quote",
+    "Запросить бесплатное предложение"
+  ],
+  "Helista 5551 5783": [
+    "Call 5551 5783",
+    "Позвонить 5551 5783"
+  ],
+  "3-aastane garantii ettevõtte tehtud töödele vastavalt kokkulepitud tingimustele.": [
+    "Three-year warranty on work carried out by the company, subject to the agreed terms.",
+    "Трёхлетняя гарантия на выполненные компанией работы в соответствии с согласованными условиями."
+  ],
+  "Küsi remondile hinnapakkumist": [
+    "Request a renovation quote",
+    "Запросить смету на ремонт"
+  ],
+  "Kirjelda vajalikud tööd ja lisa võimalusel fotod. Täpsustame töömahu ning lepime vajadusel kokku objekti ülevaatuse.": [
+    "Describe the work and attach photos if available. We will clarify the scope and arrange a site visit if needed.",
+    "Опишите работы и по возможности приложите фотографии. Мы уточним объём и при необходимости договоримся об осмотре."
+  ],
+  "Soovid enne nõu pidada?": [
+    "Would you like to discuss the work first?",
+    "Хотите сначала обсудить работы?"
+  ],
+  "Nimi, e-post ja töö kirjeldus on vajalikud. Telefon, aadress ning fotod on valikulised.": [
+    "Name, email and a description of the work are required. Phone, address and photos are optional.",
+    "Укажите имя, электронную почту и описание работ. Телефон, адрес и фотографии можно приложить по желанию."
+  ],
+  "Jäta see väli tühjaks": [
+    "Leave this field blank",
+    "Оставьте это поле пустым"
+  ],
+  "Nimi": [
+    "Name",
+    "Имя"
+  ],
+  "E-post": [
+    "Email",
+    "Электронная почта"
+  ],
+  "Telefon": [
+    "Phone",
+    "Телефон"
+  ],
+  "(valikuline)": [
+    "(optional)",
+    "(необязательно)"
+  ],
+  "Töö asukoht": [
+    "Property location",
+    "Адрес объекта"
+  ],
+  "Linnaosa või asula": [
+    "District or locality",
+    "Район или населённый пункт"
+  ],
+  "Korteri pindala, vajalikud tööd ja soovitud alustamise aeg": [
+    "Apartment area, work required and preferred start date",
+    "Площадь квартиры, нужные работы и желаемая дата начала"
+  ],
+  "Lisa fotod või plaan": [
+    "Attach photos or a floor plan",
+    "Приложить фотографии или план"
+  ],
+  "Saada hinnapäring": [
+    "Send quote request",
+    "Отправить запрос сметы"
+  ],
+  "Kasutame sinu andmeid päringule vastamiseks.": [
+    "We use your details to respond to your enquiry.",
+    "Мы используем ваши данные для ответа на запрос."
+  ],
+  "Kirjelda päringuvormis korteri asukohta, ligikaudset pindala, soovitud töid ja eeldatavat alustamise aega. Lisa võimalusel fotod või plaan ning märgi, kas korter on tühi või kasutuses. Selle põhjal täpsustame töömahtu ja objekti ülevaatuse vajadust.": [
+    "Tell us the apartment location, approximate area, work required and preferred start date. Attach photos or a floor plan if available and say whether the apartment is occupied. This helps us assess the scope and whether a visit is needed.",
+    "Укажите адрес, примерную площадь, нужные работы и желаемую дату начала. По возможности приложите фотографии или план и сообщите, живёт ли кто-то в квартире. Это поможет уточнить объём работ и необходимость осмотра."
+  ],
+  "Kiire kontakt": [
+    "Quick contact",
+    "Быстрая связь"
+  ],
+  "Helista": [
+    "Call",
+    "Позвонить"
+  ],
+  "Pahteldus ja lihvimine (m²)": [
+    "Filling and sanding (m²)",
+    "Шпаклёвка и шлифовка (м²)"
+  ],
+  "· 9 €/m²": [
+    "· €9/m²",
+    "· 9 €/м²"
+  ],
+  "Värvimine, 2 kihti (m²)": [
+    "Painting, 2 coats (m²)",
+    "Покраска в 2 слоя (м²)"
+  ],
+  "· 8 €/m²": [
+    "· €8/m²",
+    "· 8 €/м²"
+  ],
+  "Laminaatparketi paigaldus (m²)": [
+    "Laminate flooring installation (m²)",
+    "Укладка ламината (м²)"
+  ],
+  "· 13 €/m²": [
+    "· €13/m²",
+    "· 13 €/м²"
+  ],
+  "Põrandaliistu paigaldus (jm)": [
+    "Skirting board installation (linear m)",
+    "Монтаж плинтуса (пог. м)"
+  ],
+  "· 5 €/m": [
+    "· €5/linear m",
+    "· 5 €/пог. м"
   ]
 }

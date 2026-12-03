@@ -128,7 +128,7 @@ def localize_schema(source, route, language):
             return language
         if isinstance(value, str) and value.startswith(BASE):
             # Stable business identifiers are shared by the three websites.
-            if value in {BASE + '/#organization', BASE + '/#localbusiness'}:
+            if value in {BASE + '/#organization', BASE + '/#localbusiness', BASE + '/#brand'}:
                 return value
             if key == 'url' and (parent_type in ['Organization', 'LocalBusiness'] if isinstance(parent_type, str) else isinstance(parent_type, list) and 'LocalBusiness' in parent_type):
                 return value
@@ -152,7 +152,8 @@ def build_page(source, route, language, translations):
         source = re.sub(pattern, r'\g<1>' + BASE + route[language], source)
     additions = '\n' + '\n'.join('<link rel="alternate" hreflang="' + lang + '" href="' + BASE + route[lang if lang != 'x-default' else 'et'] + '">' for lang in LANGUAGES + ['x-default'])
     additions += '\n' + '\n'.join('<meta property="og:locale:alternate" content="' + LOCALES[lang] + '">' for lang in LANGUAGES if lang != language)
-    additions += '\n<link rel="stylesheet" href="/assets/css/languages.css?v=20261012">\n<script src="/assets/js/i18n.js?v=20261013"></script>\n'
+    i18n_attributes = ' defer' if route['et'] == '/korteri-remont/' else ''
+    additions += '\n<link rel="stylesheet" href="/assets/css/languages.css?v=20261012">\n<script' + i18n_attributes + ' src="/assets/js/i18n.js?v=20261013"></script>\n'
     source = source.replace('</head>', additions + '</head>', 1)
     label = {'et': 'Vali keel', 'en': 'Choose language', 'ru': 'Выбрать язык'}[language]
     links = []
@@ -167,7 +168,8 @@ def build_page(source, route, language, translations):
     source = re.sub(r'(<form\b[^>]*(?:action="/api/(?:contact|newsletter).php")[^>]*>)',
                     r'\1\n<input type="hidden" name="language" value="' + language + '">', source)
     # Ensure modified shared JavaScript is fetched after an upload.
-    source = re.sub(r'(src="/assets/js/(?:main|led-design).js)\?v=\d+', r'\1?v=20261012', source)
+    if route['et'] != '/korteri-remont/':
+        source = re.sub(r'(src="/assets/js/(?:main|led-design).js)\?v=\d+', r'\1?v=20261012', source)
     return source
 
 def main():
