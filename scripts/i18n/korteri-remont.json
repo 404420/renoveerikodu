@@ -854,5 +854,61 @@
   "Lisa arvutus hinnapäringule": [
     "Add estimate to enquiry",
     "Добавить расчёт в запрос"
+  ],
+  "Korteri remondi hind Tallinnas": [
+    "Apartment renovation costs in Tallinn",
+    "Стоимость ремонта квартиры в Таллинне"
+  ],
+  "Näidistööde alghinnad": [
+    "Sample starting prices",
+    "Примеры начальных цен"
+  ],
+  "Ühetoalise korteri värskendus": [
+    "One-room apartment refresh",
+    "Косметический ремонт однокомнатной квартиры"
+  ],
+  "Vannitoa tervikremont": [
+    "Complete bathroom renovation",
+    "Полный ремонт ванной"
+  ],
+  "Kogu korteri siseviimistlus": [
+    "Whole-apartment interior finishing",
+    "Внутренняя отделка всей квартиры"
+  ],
+  "Alates 2 900 €": [
+    "From €2,900",
+    "От 2 900 €"
+  ],
+  "Alates 4 900 €": [
+    "From €4,900",
+    "От 4 900 €"
+  ],
+  "Alates 8 900 €": [
+    "From €8,900",
+    "От 8 900 €"
+  ],
+  "RK Meistrid OÜ näidispaketid aitavad võrrelda tööde ulatust. Lõplikus pakkumises täpsustame materjalid, ettevalmistuse ja käibemaksu.": [
+    "These sample packages from RK Meistrid OÜ help compare scopes. The final quote specifies materials, preparation and VAT.",
+    "Примеры пакетов RK Meistrid OÜ помогают сравнить объём работ. Материалы, подготовку и НДС уточняем в смете."
+  ],
+  "Korteri remondi hinnad": [
+    "Renovation prices",
+    "Цены на ремонт"
+  ],
+  "Arvuta tööde maksumus": [
+    "Estimate your work",
+    "Рассчитать стоимость работ"
+  ],
+  "Tallinna tööde näited": [
+    "Projects in Tallinn",
+    "Примеры работ в Таллинне"
+  ],
+  "Lehe jaotised": [
+    "Page sections",
+    "Разделы страницы"
+  ],
+  "Renoveeri Kodu nime all teeb RK Meistrid OÜ Tallinnas ja Harjumaal nii korteri värskendusremonti kui ka kapitaalremonti. Vali tööde ulatus, vaata hindu ja koosta oma korteri hinnapäring.": [
+    "Under the Renoveeri Kodu brand, RK Meistrid OÜ provides apartment refreshes and complete renovations in Tallinn and Harju County. Choose the scope, explore prices and prepare your enquiry.",
+    "RK Meistrid OÜ под брендом Renoveeri Kodu выполняет косметический и капитальный ремонт квартир в Таллинне и Харьюмаа. Выберите объём работ, сравните цены и составьте запрос."
   ]
 }

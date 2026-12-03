@@ -115,6 +115,25 @@
 .renovation-planner { margin-bottom: 2rem; }
 #remondiplaan { scroll-margin-top: 5rem; }
 #transfer-estimate[hidden] { display: none; }
+
+/* Apartment service hero and published price comparison. */
+.apartment-page #main > header { text-align:left; background-position:center 55%; padding:clamp(5rem,10vw,9rem) max(6vw,calc((100vw - 64rem)/2)) 3rem; background-image:linear-gradient(95deg,rgba(13,32,31,.94),rgba(13,32,31,.77) 50%,rgba(13,32,31,.28)),url("/images/parketi-paigaldus-tallinn-renoveerikodu-elutuba.jpeg.optimized.webp"); }
+.apartment-page #main > header h1 { margin:0 0 .7em; max-width:18ch; text-transform:none; letter-spacing:.01em; font-size:clamp(2rem,4.2vw,4rem); line-height:1.07; }
+.apartment-page #main > header p { margin-left:0; max-width:48ch; }
+.apartment-page #main > header .apartment-hero-actions { justify-content:flex-start; margin-left:0; }
+.apartment-page .service-shortcuts { display:flex; flex-wrap:wrap; gap:.3rem 1.5rem; border-top:1px solid #ffffff66; margin-top:1.75rem; padding-top:.5rem; }
+.apartment-page .service-shortcuts a { display:inline-flex; align-items:center; min-height:44px; color:white; font-size:.94rem; }
+.apartment-page .package-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:1rem 0; }
+.apartment-page .package-list > div { padding:1.25rem; border:1px solid #cadaD4; border-top:4px solid #287665; background:#f4f8f6; border-radius:4px; }
+.apartment-page .package-list dt { min-height:3em; font-weight:600; }
+.apartment-page .package-list dd { margin:.6em 0 0; font-size:1.45em; font-weight:700; color:#194f43; }
+@media(max-width:736px) {
+ .apartment-page #main > header { padding:5rem 1.25rem 2rem; }
+ .apartment-page .package-list { grid-template-columns:1fr; gap:.6rem; }
+ .apartment-page .package-list > div { display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+ .apartment-page .package-list dt { min-height:0; }
+ .apartment-page .package-list dd { margin:0; font-size:1.1em; flex-shrink:0; }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -366,9 +385,10 @@
 <article id="main">
 <header>
 <h1>Korteri remont Tallinnas ja Harjumaal</h1>
-<p>Renoveeri Kodu nime all teeb korteriremonti RK Meistrid OÜ. Korraldame kokkulepitud tööd värskendusremondist täisremondini.</p>
+<p>Renoveeri Kodu nime all teeb RK Meistrid OÜ Tallinnas ja Harjumaal nii korteri värskendusremonti kui ka kapitaalremonti. Vali tööde ulatus, vaata hindu ja koosta oma korteri hinnapäring.</p>
 <div class="apartment-hero-actions"><a class="button" href="#remondiplaan">Planeeri remonti</a><a href="#hinnaparing" class="button primary">Küsi tasuta pakkumist</a><a href="tel:+37255515783" class="button">Helista 5551 5783</a></div>
 <p class="apartment-hero-note">3-aastane garantii ettevõtte tehtud töödele vastavalt kokkulepitud tingimustele.</p>
+<nav class="service-shortcuts" aria-label="Lehe jaotised"><a href="#hind">Korteri remondi hinnad</a><a href="#kalkulaator">Arvuta tööde maksumus</a><a href="#projektid">Tallinna tööde näited</a></nav>
 </header>
 <section class="wrapper style5">
 <div class="inner">
@@ -448,8 +468,14 @@
 <p>Ajakava koostame konkreetse töömahu järgi. Materjalide tarneaeg, kuivamine ja lammutamisel ilmnevad asjaolud võivad graafikut mõjutada. Võimalikud muudatused arutame sinuga läbi.</p>
 </section>
 <section aria-labelledby="hind">
-<h2 id="hind">Korteri remondi maksumus</h2>
-<p>RK Meistrid OÜ hinnakirja järgi algab ühetoalise korteri värskendus 2 900 eurost, vannitoa tervikremont 4 900 eurost ja kogu korteri siseviimistlus 8 900 eurost. Need on näidispaketid. Tööde täpne ulatus, materjalid ja käibemaksu käsitlus selguvad pakkumises.</p>
+<h2 id="hind">Korteri remondi hind Tallinnas</h2>
+<h3>Näidistööde alghinnad</h3>
+<dl class="package-list">
+<div><dt>Ühetoalise korteri värskendus</dt><dd>Alates 2 900 €</dd></div>
+<div><dt>Vannitoa tervikremont</dt><dd>Alates 4 900 €</dd></div>
+<div><dt>Kogu korteri siseviimistlus</dt><dd>Alates 8 900 €</dd></div>
+</dl>
+<p>RK Meistrid OÜ näidispaketid aitavad võrrelda tööde ulatust. Lõplikus pakkumises täpsustame materjalid, ettevalmistuse ja käibemaksu.</p>
 <p>Korteri remondi maksumust ei saa usaldusväärselt arvutada ainult põrandapinna järgi. Sama suurusega korter võib vajada kas uut viimistlust või vana sisustuse eemaldamist, aluspindade taastamist ja tehnosüsteemide uuendamist.</p>
 <ul>
 <li><strong>Korteri suurus ja seisukord:</strong> pindala, ruumide arv ning olemasolevate aluspindade seisund.</li>

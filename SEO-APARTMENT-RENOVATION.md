@@ -31,3 +31,16 @@ Reviewed on 3 December 2026. Primary URL is `https://www.renoveerikodu.ee/korter
 - Preloaded the existing WebP hero at high priority to start discovery ahead of CSS. A solid hero background preserves legibility while the image loads. Deferred the landing scripts in their existing dependency order to reduce parser blocking. The existing form reserves space for reCAPTCHA, the calculator reserves space for results, and project images retain dimensions and lazy loading.
 - Run `npm test` and `npm run check:seo` from the repository root. The renovation tests cover reciprocal language targets, sitemap, robots, redirect ordering, structured data, hero and scripts, form compatibility, calculator accessibility markup and arithmetic. Use `npm run build:languages` when editing the translation source. The build regenerates all languages and the sitemap.
 - Repeat mobile Lighthouse runs against an Apache staging deployment before and after the change. Compare median LCP and CLS, record interaction traces for the menu, calculator and form, then evaluate production INP with field data when available. Check canonical and alias URLs with GET and HEAD and exercise a valid inquiry with an attachment and reCAPTCHA against a staging mailbox. This change has no production Web Vitals measurement or live inquiry submission.
+
+## Search intent review for “korteri remont Tallinn”, 3 December 2026
+
+The web search sample included service pages, classifieds and directories. Direct Google Estonia SERP access was unavailable. Positions, search volume, map-pack visibility and AI Overview citations were not measured. The GEO observations below assess how easily a reader or answer engine could extract a supported answer from the visible content.
+
+| Service provider | Observed SEO strength | GEO inference |
+| --- | --- | --- |
+| [Abimeister](https://abimeister.ee/teenused/korteri-remont/tallinn) | Local service H1, local conditions, scope and FAQ headings | A reader can identify the service area and extract an answer to a specific question. |
+| [Easy Service](https://easyservice.ee/korteri-remont) | Price tables, inclusion details, district coverage and enquiry CTA | Pairing rates with units and inclusions reduces ambiguity in quoted answers. |
+| [TANTAL](https://tantal.ee/et/) | Separate service types and linked Tallinn projects with location and scope | Identifiable project records support claims about completed work. |
+| [Tunnitasu](https://www.tunnitasu.ee/teenused/korteri-remont/) | Explains how labour and materials relate to the cost per square metre | The explanation gives context to estimates and helps distinguish renovation scopes. |
+
+The hero now introduces cosmetic and capital renovation under the provider's own name and links directly to prices, the itemized calculator and Tallinn work examples. The price section uses a descriptive local heading and three semantic term/value pairs sourced from the company's existing price list. The visual comparison stacks at mobile widths. All three languages retain their existing canonical URLs. Performance and organic or AI search uplift require post-deployment measurement.
