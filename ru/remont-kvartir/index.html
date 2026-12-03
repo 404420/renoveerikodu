@@ -112,6 +112,9 @@
 #renovation-estimate { display: block; min-height: 3.5em; margin-top: .75rem; font-weight: 600; }
 .apartment-page dt { font-weight: 700; }
 .apartment-page dd { margin: 0 0 1em; }
+.renovation-planner { margin-bottom: 2rem; }
+#remondiplaan { scroll-margin-top: 5rem; }
+#transfer-estimate[hidden] { display: none; }
 </style>
 <script type="application/ld+json">
 {
@@ -364,11 +367,17 @@
 <header>
 <h1>Ремонт квартир в Таллинне и Харьюмаа</h1>
 <p>Ремонт квартир под брендом Renoveeri Kodu выполняет RK Meistrid OÜ. Мы организуем согласованные работы, от косметического до полного ремонта.</p>
-<div class="apartment-hero-actions"><a href="#hinnaparing" class="button primary">Запросить бесплатное предложение</a><a href="tel:+37255515783" class="button">Позвонить 5551 5783</a></div>
+<div class="apartment-hero-actions"><a class="button" href="#remondiplaan">Спланировать ремонт</a><a href="#hinnaparing" class="button primary">Запросить бесплатное предложение</a><a href="tel:+37255515783" class="button">Позвонить 5551 5783</a></div>
 <p class="apartment-hero-note">Трёхлетняя гарантия на выполненные компанией работы в соответствии с согласованными условиями.</p>
 </header>
 <section class="wrapper style5">
 <div class="inner">
+<section aria-labelledby="remondiplaan" class="renovation-planner">
+<h2 id="remondiplaan">Какой ремонт вы планируете?</h2>
+<details><summary>Обновить стены или пол</summary><p>Отдельно измерьте площадь стен под покраску и нового напольного покрытия. Выберите работы в калькуляторе и добавьте расчёт в запрос.</p><p><a href="#kalkulaator">Рассчитать выбранные работы</a></p></details>
+<details><summary>Отремонтировать всю квартиру</summary><p>Начните с последовательности работ. Укажите в запросе комнаты и планируемые изменения водопровода, электрики или планировки.</p><p><a href="#protsess">Посмотреть этапы работ</a> · <a href="#hinnaparing">Подготовить запрос</a></p></details>
+<details><summary>Посмотреть выполненные работы</summary><p>Посмотрите примеры облицовки ванной и монтажа LED-освещения и опишите желаемый результат.</p><p><a href="#projektid">Посмотреть примеры</a></p></details>
+</section>
 <ul class="apartment-trust" aria-label="Преимущества услуги">
 <li>3-летняя гарантия на работы, выполненные компанией, согласно согласованным условиям</li>
 <li>Таллинн и Харьюмаа</li>
@@ -459,14 +468,15 @@
 <fieldset disabled>
 <legend>Объёмы работ и начальные цены за единицу</legend>
 <div class="apartment-form-grid">
-<label for="renovation-quantity-0">Шпаклёвка и шлифовка (м²) <span>· 9 €/м²</span><input id="renovation-quantity-0" name="quantity-0" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="9"></label>
-<label for="renovation-quantity-1">Покраска в 2 слоя (м²) <span>· 8 €/м²</span><input id="renovation-quantity-1" name="quantity-1" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="8"></label>
-<label for="renovation-quantity-2">Укладка ламината (м²) <span>· 13 €/м²</span><input id="renovation-quantity-2" name="quantity-2" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="13"></label>
-<label for="renovation-quantity-3">Монтаж плинтуса (пог. м) <span>· 5 €/пог. м</span><input id="renovation-quantity-3" name="quantity-3" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="5"></label>
+<label for="renovation-quantity-0">Шпаклёвка и шлифовка (м²) <span>· от 9 €/м²</span><input id="renovation-quantity-0" name="quantity-0" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="9"></label>
+<label for="renovation-quantity-1">Покраска в 2 слоя (м²) <span>· от 8 €/м²</span><input id="renovation-quantity-1" name="quantity-1" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="8"></label>
+<label for="renovation-quantity-2">Укладка ламината (м²) <span>· от 13 €/м²</span><input id="renovation-quantity-2" name="quantity-2" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="13"></label>
+<label for="renovation-quantity-3">Монтаж плинтуса (пог. м) <span>· от 5 €/пог. м</span><input id="renovation-quantity-3" name="quantity-3" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="5"></label>
 </div>
 <button class="button" type="submit">Рассчитать начальную стоимость</button>
 </fieldset>
 <output id="renovation-estimate" role="status" aria-live="polite" data-empty-et="Sisesta vähemalt ühe töö kogus." data-empty-en="Enter a quantity for at least one task." data-empty-ru="Укажите объём хотя бы одного вида работ." data-prefix-et="Valitud tööd alates" data-prefix-en="Selected work from" data-prefix-ru="Выбранные работы от"></output>
+<button type="button" id="transfer-estimate" class="button" hidden>Добавить расчёт в запрос</button>
 </form>
 <noscript><p>Чтобы оценить начальную стоимость, умножьте объём каждого выбранного вида работ на его цену за единицу и сложите суммы.</p></noscript>
 </section>
@@ -570,6 +580,6 @@
 <script defer src="/assets/js/renoveeri-support.js?v=20261016"></script>
 <script defer src="/assets/js/renoveeri-ai-chat.js?v=20261016"></script>
 <nav class="apartment-mobile-actions" aria-label="Быстрая связь"><a href="tel:+37255515783">Позвонить</a><a href="#hinnaparing">Запросить предложение</a></nav>
-<script defer src="/assets/js/renovation-calculator.js?v=20261203"></script>
+<script defer src="/assets/js/renovation-calculator.js?v=20261203b"></script>
 </body>
 </html>
