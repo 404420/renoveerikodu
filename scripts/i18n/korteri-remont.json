@@ -775,32 +775,32 @@
     "Filling and sanding (m²)",
     "Шпаклёвка и шлифовка (м²)"
   ],
-  "· 9 €/m²": [
-    "· €9/m²",
-    "· 9 €/м²"
+  "· alates 9 €/m²": [
+    "· from €9/m²",
+    "· от 9 €/м²"
   ],
   "Värvimine, 2 kihti (m²)": [
     "Painting, 2 coats (m²)",
     "Покраска в 2 слоя (м²)"
   ],
-  "· 8 €/m²": [
-    "· €8/m²",
-    "· 8 €/м²"
+  "· alates 8 €/m²": [
+    "· from €8/m²",
+    "· от 8 €/м²"
   ],
   "Laminaatparketi paigaldus (m²)": [
     "Laminate flooring installation (m²)",
     "Укладка ламината (м²)"
   ],
-  "· 13 €/m²": [
-    "· €13/m²",
-    "· 13 €/м²"
+  "· alates 13 €/m²": [
+    "· from €13/m²",
+    "· от 13 €/м²"
   ],
   "Põrandaliistu paigaldus (jm)": [
     "Skirting board installation (linear m)",
     "Монтаж плинтуса (пог. м)"
   ],
-  "· 5 €/m": [
-    "· €5/linear m",
-    "· 5 €/пог. м"
+  "· alates 5 €/m": [
+    "· from €5/linear m",
+    "· от 5 €/пог. м"
   ]
 }
