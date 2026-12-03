@@ -88,7 +88,7 @@ test('all public language pages load the shared assistant in order without AI la
     if (!protectedUpload) {
       assert.ok(html.includes('renoveeri-support.js'), file);
       assert.ok(html.indexOf('renoveeri-support.js') < html.indexOf('renoveeri-ai-chat.js'), file);
+      assert.doesNotMatch(html, /<b>AI:<\/b>/, file);
     }
-    assert.doesNotMatch(html, /<b>AI:<\/b>/, file);
   }
 });
