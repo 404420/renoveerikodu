@@ -31,3 +31,20 @@ Reviewed on 3 December 2026. Primary URL is `https://www.renoveerikodu.ee/korter
 - Preloaded the existing WebP hero at high priority to start discovery ahead of CSS. A solid hero background preserves legibility while the image loads. Deferred the landing scripts in their existing dependency order to reduce parser blocking. The existing form reserves space for reCAPTCHA, the calculator reserves space for results, and project images retain dimensions and lazy loading.
 - Run `npm test` and `npm run check:seo` from the repository root. The renovation tests cover reciprocal language targets, sitemap, robots, redirect ordering, structured data, hero and scripts, form compatibility, calculator accessibility markup and arithmetic. Use `npm run build:languages` when editing the translation source. The build regenerates all languages and the sitemap.
 - Repeat mobile Lighthouse runs against an Apache staging deployment before and after the change. Compare median LCP and CLS, record interaction traces for the menu, calculator and form, then evaluate production INP with field data when available. Check canonical and alias URLs with GET and HEAD and exercise a valid inquiry with an attachment and reCAPTCHA against a staging mailbox. This change has no production Web Vitals measurement or live inquiry submission.
+
+## Korteriremondi lehe uuendus, 4. detsember 2026
+
+Eestikeelne lähtefail on `korteri-remont/index.html`. Tõlked asuvad kataloogis `scripts/i18n/korteri-remont.json`. Kolme lehe uuesti koostamiseks käivita UTF-8 režiimis `python -X utf8 scripts/build-languages.py --source korteri-remont/index.html`. See võimaldab teenuselehte uuendada sõltumatult omaniku bait-baidilt säilitatavast portfooliolehest. Kogu saidi keeleehituse varasem takistus on kaheksa puuduvat portfoolio tõlkekirjet.
+
+| Enne | Pärast |
+| --- | --- |
+| Üks fikseeritud päisepilt | Sama ettevõtte projekti kolm WebP-suurust, koos sobiva eellaadimise ja mõõtmetega |
+| Avalehel ettevõtte tagasiside | Teenuselehe päises neli kasutaja antud arvustust algkeeles, käsitsi vahetatavad kaardid ja pika teksti avamine |
+| Hinnapaketid ja eraldi kogustega kalkulaator | Ühikute selgitused, tööliikide tabel ning positiivse kalkulatsiooni mõõtmine |
+| Olemasolev FAQ ja teenusegraaf | 17 nähtavat küsimust, samasisuline JSON-LD ja kolm vastastikust keeleversiooni |
+
+Google Business Profile’i kontrollitud arvustuste URL vajab omaniku kinnitust. Nupp avab praegu saidi enda tagasisideosa. Ettevõtte keskmine hinnang puudub. Materjalide ja käibemaksu käsitlus kinnitatakse pakkumises. Uuenda ühikuhindu hinnakirja, kalkulaatori ja testidega koos.
+
+Stiilide koostamiseks käivita `npm ci` ja `npm run build:css`. Kontrolli `npm test` ja `npm run check:seo`. Verceli ehitus `node scripts/build-vercel-preview.mjs` koondab avalikud failid kausta `_site`, kontrollib linke ning lisab robotite indekseerimiskeelu. Apache tootmisleht kasutab endiselt hoidla lähtefaile. Staatilises Verceli eelvaates on päringuvormi saatmine keelatud ja selle põhjus nähtav. Lõplikku saatmist koos reCAPTCHA, manuse ja meiliedastusega kontrolli PHP testkeskkonnas.
+
+Orgaanilise nähtavuse hindamiseks võrdle pärast tootmisse avaldamist Search Console’is teenuselehe näitamisi ja klikke ning analüütikas edukate päringute arvu. Kui ettevõttel valmib dokumenteeritud korteri tervikremont, lisa sellele eraldi projektikirjeldus koos töömahtude ja omaniku loal avaldatud fotodega.
