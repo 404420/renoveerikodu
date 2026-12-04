@@ -61,7 +61,7 @@ def rewrite_markup(source, route, language):
             key, separator, quote, value = attr.groups()
             if key.lower() in {'src', 'href', 'action', 'poster'}:
                 value = rewrite_url(value, route, language)
-            elif key.lower() == 'srcset':
+            elif key.lower() in {'srcset', 'imagesrcset'}:
                 value = ', '.join(' '.join([rewrite_url(parts[0], route, language)] + parts[1:])
                                   for item in value.split(',') if (parts := item.strip().split()))
             return key + separator + quote + value + quote
@@ -173,8 +173,15 @@ def build_page(source, route, language, translations):
     return source
 
 def main():
+    import argparse
+    parser_args = argparse.ArgumentParser(description=__doc__)
+    parser_args.add_argument('--source', choices=[r['source'] for r in ROUTES],
+                             help='Regenerate one existing page in all three languages.')
+    selected = parser_args.parse_args().source
     pages = []
     for route in ROUTES:
+        if selected and route["source"] != selected:
+            continue
         source = clean_source((ROOT / route['source']).read_text())
         translations = load_catalog(route)
         missing = [key for key in parser.extract(source) if key not in translations]
@@ -187,7 +194,10 @@ def main():
             output = route['source'] if language == 'et' else route[language].lstrip('/') + ('index.html' if route[language].endswith('/') else '.html')
             target = ROOT / output
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(build_page(source, route, language, translations).rstrip() + '\n')
+            target.write_bytes((build_page(source, route, language, translations).rstrip() + '\n').encode('utf-8'))
+    if selected:
+        print(f'Built three language versions of {selected}.')
+        return
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     images = json.loads((CATALOGS / 'sitemap-images.json').read_text())
