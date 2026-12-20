@@ -36,6 +36,14 @@ DirectoryIndex index.html index.php
 
 RewriteBase /
 
+# Redirect known legacy pages before the generic index, extension and host rules.
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^renoveerikodu(?:/index(?:\.(?:html|php))?)?/?$ https://www.renoveerikodu.ee/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^renoveerikodu/(kontakt|seinapaneelidepaigaldus|betoonitood|kipsitood|fassaaditood|katusetood|vundamenditood|privaatsuspoliitika|parketipaigaldus|plaatimine)(?:\.(?:html|php))?/?$ https://www.renoveerikodu.ee/$1 [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^contact(?:\.html)?/?$ https://www.renoveerikodu.ee/en/contact [R=301,L,NE]
+
 # Retired parquet case study now points to the service page.
 RewriteRule ^parketi-paigaldus-tallinn-korter(?:\.html)?/?$ https://www.renoveerikodu.ee/parketipaigaldus [R=301,L,NE]
 

@@ -724,3 +724,43 @@ $('#menu a, #nav a').each(function(){
 	}
 
 })(jQuery);
+
+// GA4 only. Ads conversion remains in the verified submit handler above.
+(function () {
+	var id = 'G-FHY5FDJ5DH', seen = new Set();
+	if (window.rkContactEvents || !/^(www\.)?renoveerikodu\.ee$/.test(location.hostname)) return;
+	window.rkContactEvents = true;
+
+	function track(name, params) {
+		try {
+			// analytics.js owns these events when its opt-in configuration is loaded.
+			if (window.RK_ANALYTICS_CONFIG || window['ga-disable-' + id] || typeof window.gtag !== 'function') return;
+			if (window.localStorage.getItem('rk-analytics-consent-v1') === 'denied') return;
+			var canonical = document.querySelector('link[rel="canonical"]');
+			if (!canonical) return;
+			window.gtag('event', name, Object.assign({
+				send_to: id, transport_type: 'beacon',
+				page_location: canonical.href.split(/[?#]/)[0], page_referrer: ''
+			}, params));
+		} catch (_) { /* Tracking must never interfere with a contact action. */ }
+	}
+
+	document.addEventListener('rk:contact-success', function (event) {
+		var lead = event.detail;
+		if (!lead || lead.form_id !== 'contactForm' || !lead.submission_id || seen.has(lead.submission_id)) return;
+		seen.add(lead.submission_id);
+		track('generate_lead', {form_id: 'contactForm', method: 'contact_form'});
+	});
+
+	document.addEventListener('click', function (event) {
+		if (event.defaultPrevented || !event.target.closest) return;
+		var link = event.target.closest('a[href]');
+		var protocol = link && link.protocol;
+		// The chat also offers a localized call button with the same label as its phone link.
+		var button = !link && event.target.closest('.rk-support-suggestions button');
+		var phone = button && document.querySelector('.rk-support-links a[href^="tel:"]');
+		if (protocol === 'tel:' || (phone && button.textContent === phone.textContent))
+			track('phone_click', {contact_method: 'phone'});
+		if (protocol === 'mailto:') track('email_click', {contact_method: 'email'});
+	});
+})();
