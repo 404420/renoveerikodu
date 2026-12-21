@@ -195,6 +195,7 @@
 </script>
 <link rel="stylesheet" href="assets/css/performance.min.css?v=20260913">
 
+<link rel="stylesheet" href="/assets/css/rk-partition.css?v=20261221">
 </head>
 	<body class="landing page-ready tehtudtood">
 <a class="skip-link" href="#main-content">Liigu põhisisuni</a>
@@ -257,6 +258,37 @@
 
 						<section class="wrapper style5">
 							<div class="inner">
+<section id="liuguks" class="rk-partition" aria-labelledby="liuguks-heading">
+  <h2 id="liuguks-heading">Seina sisse peituv liuguks kaldlae all</h2>
+  <p>Ehitasime kaldlae alla kipsvaheseina. Ukse avamisel liigub klaasiga ukseleht seina sisse, nii et mööbli jaoks jääb seina ääres ruumi. Fotodel on töö käik alates põranda ettevalmistusest kuni kipsplaatide paigalduseni.</p>
+  <div class="rk-photos">
+    <figure>
+      <a href="/images/vaheseina-poranda-ettevalmistus.webp"><img src="/images/vaheseina-poranda-ettevalmistus.webp" srcset="/images/vaheseina-poranda-ettevalmistus-576.webp 576w, /images/vaheseina-poranda-ettevalmistus.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Meister lõikab kaitstud parketti uue vaheseina joonel" loading="lazy" decoding="async"></a>
+      <figcaption>Põranda ettevalmistus</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/liugukse-kasseti-paigaldus.webp"><img src="/images/liugukse-kasseti-paigaldus.webp" srcset="/images/liugukse-kasseti-paigaldus-576.webp 576w, /images/liugukse-kasseti-paigaldus.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Seina sisse liikuva ukse kassett enne karkassiga ühendamist" loading="lazy" decoding="async"></a>
+      <figcaption>Liugukse kassett</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/liuguks-vaheseina-karkassis.webp"><img src="/images/liuguks-vaheseina-karkassis.webp" srcset="/images/liuguks-vaheseina-karkassis-576.webp 576w, /images/liuguks-vaheseina-karkassis.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Avatud liuguks metallkarkassi sees enne kipsplaatide paigaldust" loading="lazy" decoding="async"></a>
+      <figcaption>Uks karkassi sees</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/kaldlae-vahesein-mineraalvill.webp"><img src="/images/kaldlae-vahesein-mineraalvill.webp" srcset="/images/kaldlae-vahesein-mineraalvill-576.webp 576w, /images/kaldlae-vahesein-mineraalvill.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Mineraalvill metallprofiilide vahel ja ukse kohal kaldlae all" loading="lazy" decoding="async"></a>
+      <figcaption>Mineraalvill karkassis</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/kipsvaheseina-ukseava-mootmine.webp"><img src="/images/kipsvaheseina-ukseava-mootmine.webp" srcset="/images/kipsvaheseina-ukseava-mootmine-576.webp 576w, /images/kipsvaheseina-ukseava-mootmine.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="RK Meistrite paigaldaja mõõdab kipsplaadi jaoks ukseava ülaserva" loading="lazy" decoding="async"></a>
+      <figcaption>Ukseava mõõtmine</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/kipsvahesein-liuguksega.webp"><img src="/images/kipsvahesein-liuguksega.webp" srcset="/images/kipsvahesein-liuguksega-576.webp 576w, /images/kipsvahesein-liuguksega.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Kaldlaeni ulatuv kipsvahesein ja suletud klaasiga liuguks enne vuukide viimistlust" loading="lazy" decoding="async"></a>
+      <figcaption>Sein enne viimistlust</figcaption>
+    </figure>
+  </div>
+  <a href="/kipsitood">Vaata kipsitööde võimalusi</a>
+</section>
 <section class="portfolio-seo-copy">
 <h2>Tehtud tööd</h2>
 <p>Kui plaanid mitut tööetappi korraga, tutvu <a href="korteri-remont/">korteri remondi tööprotsessi ja hinnapakkumisega</a>.</p>
@@ -524,7 +556,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-	const galleryLinks = Array.from(document.querySelectorAll(".tehtudtood .row.gtr-50 .box > a[href^='images/']"));
+	const galleryLinks = Array.from(document.querySelectorAll(".tehtudtood .rk-photos figure > a, .tehtudtood .row.gtr-50 .box > a[href^='images/']"));
 	if (!galleryLinks.length) return;
 
 	const lightbox = document.createElement("div");

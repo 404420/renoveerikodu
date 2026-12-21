@@ -204,6 +204,7 @@
 <meta property="og:locale:alternate" content="ru_RU">
 <link rel="stylesheet" href="/assets/css/languages.css?v=20261012">
 <script src="/assets/js/i18n.js?v=20261013"></script>
+<link rel="stylesheet" href="/assets/css/rk-partition.css?v=20261221">
 </head>
 	<body class="landing page-ready tehtudtood">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -267,6 +268,37 @@
 
 						<section class="wrapper style5">
 							<div class="inner">
+<section id="liuguks" class="rk-partition" aria-labelledby="liuguks-heading">
+  <h2 id="liuguks-heading">A pocket door under a sloping ceiling</h2>
+  <p>We built a plasterboard partition under the sloping ceiling. The glazed door slides into the wall, leaving space for furniture beside the opening. The photos follow the work from floor preparation to fitting the boards.</p>
+  <div class="rk-photos">
+    <figure>
+      <a href="/images/vaheseina-poranda-ettevalmistus.webp"><img src="/images/vaheseina-poranda-ettevalmistus.webp" srcset="/images/vaheseina-poranda-ettevalmistus-576.webp 576w, /images/vaheseina-poranda-ettevalmistus.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="A cut along the partition line in the protected parquet floor" loading="lazy" decoding="async"></a>
+      <figcaption>Preparing the floor</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/liugukse-kasseti-paigaldus.webp"><img src="/images/liugukse-kasseti-paigaldus.webp" srcset="/images/liugukse-kasseti-paigaldus-576.webp 576w, /images/liugukse-kasseti-paigaldus.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Pocket door cassette before it is joined to the partition frame" loading="lazy" decoding="async"></a>
+      <figcaption>Pocket door cassette</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/liuguks-vaheseina-karkassis.webp"><img src="/images/liuguks-vaheseina-karkassis.webp" srcset="/images/liuguks-vaheseina-karkassis-576.webp 576w, /images/liuguks-vaheseina-karkassis.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="The open sliding door inside the metal frame before boarding" loading="lazy" decoding="async"></a>
+      <figcaption>Door in its pocket</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/kaldlae-vahesein-mineraalvill.webp"><img src="/images/kaldlae-vahesein-mineraalvill.webp" srcset="/images/kaldlae-vahesein-mineraalvill-576.webp 576w, /images/kaldlae-vahesein-mineraalvill.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Mineral wool between the studs and above the doorway under the sloping ceiling" loading="lazy" decoding="async"></a>
+      <figcaption>Mineral wool infill</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/kipsvaheseina-ukseava-mootmine.webp"><img src="/images/kipsvaheseina-ukseava-mootmine.webp" srcset="/images/kipsvaheseina-ukseava-mootmine-576.webp 576w, /images/kipsvaheseina-ukseava-mootmine.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="An RK Meistrid installer measures above the door for the plasterboard" loading="lazy" decoding="async"></a>
+      <figcaption>Measuring the opening</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/kipsvahesein-liuguksega.webp"><img src="/images/kipsvahesein-liuguksega.webp" srcset="/images/kipsvahesein-liuguksega-576.webp 576w, /images/kipsvahesein-liuguksega.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Plasterboard partition and closed glazed pocket door before the joints are finished" loading="lazy" decoding="async"></a>
+      <figcaption>Before joint finishing</figcaption>
+    </figure>
+  </div>
+  <a href="/en/drywall">Explore our drywall services</a>
+</section>
 <section class="portfolio-seo-copy">
 <h2>Completed projects</h2>
 <p>If you are planning several stages of work together, explore <a href="https://www.renoveerikodu.ee/en/apartment-renovation/">the apartment renovation process and quotation</a>.</p>
@@ -510,7 +542,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-	const galleryLinks = Array.from(document.querySelectorAll(".tehtudtood .row.gtr-50 .box > a[href^='/images/']"));
+	const galleryLinks = Array.from(document.querySelectorAll(".tehtudtood .rk-photos figure > a, .tehtudtood .row.gtr-50 .box > a[href^='/images/']"));
 	if (!galleryLinks.length) return;
 
 	const lightbox = document.createElement("div");
