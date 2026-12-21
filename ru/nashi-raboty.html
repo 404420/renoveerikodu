@@ -204,6 +204,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <link rel="stylesheet" href="/assets/css/languages.css?v=20261012">
 <script src="/assets/js/i18n.js?v=20261013"></script>
+<link rel="stylesheet" href="/assets/css/rk-partition.css?v=20261221">
 </head>
 	<body class="landing page-ready tehtudtood">
 <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
@@ -267,6 +268,37 @@
 
 						<section class="wrapper style5">
 							<div class="inner">
+<section id="liuguks" class="rk-partition" aria-labelledby="liuguks-heading">
+  <h2 id="liuguks-heading">Раздвижная дверь под наклонным потолком</h2>
+  <p>Мы построили гипсокартонную перегородку под наклонным потолком. При открывании дверь со стеклом уходит в стену, оставляя место для мебели рядом с проёмом. На фото видны этапы работы от подготовки пола до монтажа гипсокартона.</p>
+  <div class="rk-photos">
+    <figure>
+      <a href="/images/vaheseina-poranda-ettevalmistus.webp"><img src="/images/vaheseina-poranda-ettevalmistus.webp" srcset="/images/vaheseina-poranda-ettevalmistus-576.webp 576w, /images/vaheseina-poranda-ettevalmistus.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Мастер подрезает паркет по линии будущей перегородки" loading="lazy" decoding="async"></a>
+      <figcaption>Подготовка пола</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/liugukse-kasseti-paigaldus.webp"><img src="/images/liugukse-kasseti-paigaldus.webp" srcset="/images/liugukse-kasseti-paigaldus-576.webp 576w, /images/liugukse-kasseti-paigaldus.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Кассета раздвижной двери перед креплением к каркасу" loading="lazy" decoding="async"></a>
+      <figcaption>Кассета для двери</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/liuguks-vaheseina-karkassis.webp"><img src="/images/liuguks-vaheseina-karkassis.webp" srcset="/images/liuguks-vaheseina-karkassis-576.webp 576w, /images/liuguks-vaheseina-karkassis.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Открытая дверь внутри металлического каркаса до обшивки" loading="lazy" decoding="async"></a>
+      <figcaption>Дверь в пенале</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/kaldlae-vahesein-mineraalvill.webp"><img src="/images/kaldlae-vahesein-mineraalvill.webp" srcset="/images/kaldlae-vahesein-mineraalvill-576.webp 576w, /images/kaldlae-vahesein-mineraalvill.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Минеральная вата между стойками и над проёмом под наклонным потолком" loading="lazy" decoding="async"></a>
+      <figcaption>Заполнение минватой</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/kipsvaheseina-ukseava-mootmine.webp"><img src="/images/kipsvaheseina-ukseava-mootmine.webp" srcset="/images/kipsvaheseina-ukseava-mootmine-576.webp 576w, /images/kipsvaheseina-ukseava-mootmine.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Мастер RK Meistrid измеряет участок над проёмом для раскроя гипсокартона" loading="lazy" decoding="async"></a>
+      <figcaption>Замер проёма</figcaption>
+    </figure>
+    <figure>
+      <a href="/images/kipsvahesein-liuguksega.webp"><img src="/images/kipsvahesein-liuguksega.webp" srcset="/images/kipsvahesein-liuguksega-576.webp 576w, /images/kipsvahesein-liuguksega.webp 1152w" sizes="(max-width: 736px) 44vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Гипсокартонная перегородка и закрытая дверь со стеклом до заделки швов" loading="lazy" decoding="async"></a>
+      <figcaption>До отделки швов</figcaption>
+    </figure>
+  </div>
+  <a href="https://www.renoveerikodu.ee/ru/gipsokartonnye-raboty">Подробнее о работах с гипсокартоном</a>
+</section>
 <section class="portfolio-seo-copy">
 <h2>Наши работы</h2>
 <p>Если вы планируете несколько этапов работ одновременно, ознакомьтесь с <a href="https://www.renoveerikodu.ee/ru/remont-kvartir/">порядком ремонта квартиры и составлением предложения</a>.</p>
@@ -510,7 +542,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-	const galleryLinks = Array.from(document.querySelectorAll(".tehtudtood .row.gtr-50 .box > a[href^='/images/']"));
+	const galleryLinks = Array.from(document.querySelectorAll(".tehtudtood .rk-photos figure > a, .tehtudtood .row.gtr-50 .box > a[href*='images/']"));
 	if (!galleryLinks.length) return;
 
 	const lightbox = document.createElement("div");
