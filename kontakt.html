@@ -33,7 +33,7 @@
 	<meta name="twitter:description" content="Võta ühendust Renoveeri Kodu tiimiga. Küsi hinnapakkumist renoveerimis-, siseviimistlus-, lammutus- ja ehitustöödele Tallinnas ning Harjumaal." />
 	<meta name="twitter:image" content="https://www.renoveerikodu.ee/images/RKMeistrid_logo.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="stylesheet" href="/assets/css/main.min.css?v=20260913" />
-<link rel="stylesheet" href="/assets/css/kontakt.min.css?v=20260913" />
+<link rel="stylesheet" href="/assets/css/kontakt.min.css?v=20261221b" />
 
 <noscript>
 <link rel="stylesheet" href="/assets/css/noscript.css" />
@@ -248,6 +248,7 @@
 
 <!-- Scroll arrow -->
 <a href="#vorm" class="scroll-down" aria-label="Liigu kontaktvormini">
+<span aria-hidden="true"></span>
 </a>
 
 </section>
@@ -309,6 +310,12 @@
 
 <textarea name="message" placeholder="Kirjelda oma projekti..." rows="6" aria-label="Kirjelda oma projekti..."></textarea>
 
+<label class="glass-btn file">
+Vali failid
+<input type="file" name="attachments[]" multiple
+accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.zip,.jpg,.jpeg,.png,.webp,.heic,.dwg,.dxf" aria-label="Lisa failid">
+</label>
+
 <div class="contact-recaptcha" data-recaptcha-widget></div>
 
 </div>
@@ -318,12 +325,6 @@
 <button type="submit" class="glass-btn primary">
 Saada sõnum
 </button>
-
-<label class="glass-btn file">
-Vali failid
-<input type="file" name="attachments[]" multiple
-accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.zip,.jpg,.jpeg,.png,.webp,.heic,.dwg,.dxf" aria-label="Lisa failid">
-</label>
 
 </div>
 
@@ -582,6 +583,16 @@ msg.innerHTML = `<div class="unsub-error">Serveri viga</div>`;
 });
 
 });
+</script>
+<script>
+(function () {
+  const panel = document.getElementById('vorm');
+  if (!panel || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(function (entries) {
+    document.body.classList.toggle('form-in-view', entries[0].isIntersecting);
+  });
+  observer.observe(panel);
+})();
 </script>
 </body>
 </html>

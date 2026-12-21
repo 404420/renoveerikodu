@@ -33,7 +33,7 @@
 	<meta name="twitter:description" content="Свяжитесь с командой Renoveeri Kodu. Запросите предложение на ремонт, внутреннюю отделку, демонтаж и строительные работы в Таллинне и Харьюмаа." />
 	<meta name="twitter:image" content="https://www.renoveerikodu.ee/images/RKMeistrid_logo.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="stylesheet" href="/assets/css/main.min.css?v=20260913" />
-<link rel="stylesheet" href="/assets/css/kontakt.min.css?v=20260913" />
+<link rel="stylesheet" href="/assets/css/kontakt.min.css?v=20261221b" />
 
 <noscript>
 <link rel="stylesheet" href="/assets/css/noscript.css" />
@@ -248,6 +248,7 @@
 
 <!-- Scroll arrow -->
 <a href="#vorm" class="scroll-down" aria-label="Перейти к контактной форме">
+<span aria-hidden="true"></span>
 </a>
 
 </section>
@@ -309,6 +310,12 @@
 
 <textarea name="message" placeholder="Опишите свой проект..." rows="6" aria-label="Опишите свой проект..."></textarea>
 
+<label class="glass-btn file">
+Выбрать файлы
+<input type="file" name="attachments[]" multiple
+accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.zip,.jpg,.jpeg,.png,.webp,.heic,.dwg,.dxf" aria-label="Добавить файлы">
+</label>
+
 <div class="contact-recaptcha" data-recaptcha-widget></div>
 
 </div>
@@ -318,12 +325,6 @@
 <button type="submit" class="glass-btn primary">
 Отправить сообщение
 </button>
-
-<label class="glass-btn file">
-Выбрать файлы
-<input type="file" name="attachments[]" multiple
-accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.zip,.jpg,.jpeg,.png,.webp,.heic,.dwg,.dxf" aria-label="Добавить файлы">
-</label>
 
 </div>
 
@@ -582,6 +583,16 @@ msg.innerHTML = `<div class="unsub-error">Ошибка сервера</div>`;
 });
 
 });
+</script>
+<script>
+(function () {
+  const panel = document.getElementById('vorm');
+  if (!panel || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(function (entries) {
+    document.body.classList.toggle('form-in-view', entries[0].isIntersecting);
+  });
+  observer.observe(panel);
+})();
 </script>
 </body>
 </html>

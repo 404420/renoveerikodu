@@ -918,3 +918,102 @@ html {
 		margin-right: auto;
 	}
 }
+/* Contact page: keep the form controls clear of the header and floating shortcuts. */
+.contact-page #vorm {
+  scroll-margin-top: 64px;
+  min-width: 0;
+}
+.contact-page #banner .scroll-down {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+}
+.contact-page #banner .scroll-down:focus-visible,
+#contactForm .glass-btn:focus-visible,
+#contactForm .glass-btn.file:focus-within {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+#contactForm .glass-btn.file {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin: 0;
+}
+#contactForm .glass-btn.file input[type="file"] {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+}
+#contactForm .file-upload-preview {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+#contactForm .glass-btn.primary:disabled {
+  opacity: .8;
+  background: #45515b;
+}
+.contact-page.form-in-view .floating-contact {
+  visibility: hidden;
+}
+@media (max-width: 768px) {
+  .contact-page.form-in-view #ai-bubble[aria-expanded="false"] {
+    visibility: hidden;
+  }
+  .contact-page #vorm {
+    padding: 18px 12px;
+  }
+  #vorm .glass-title {
+    font-size: 22px;
+    line-height: 1.25;
+    margin: 0 0 14px;
+  }
+  #contactForm {
+    margin: 0;
+  }
+  #contactForm .glass-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  #contactForm .glass-grid > input:not([type="hidden"]):not([name="website"]),
+  #contactForm .glass-grid > textarea {
+    min-width: 0;
+    height: 46px;
+    padding: 0 12px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  #contactForm .glass-grid > textarea {
+    height: 100px;
+    min-height: 96px;
+    padding: 10px 12px;
+  }
+  #contactForm .glass-actions {
+    margin-top: 14px !important;
+  }
+  #contactForm .glass-btn {
+    width: 100%;
+    min-height: 48px;
+    height: auto;
+    margin: 0;
+    padding: 10px;
+    font-size: 15px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+}
+@media (max-width: 335px) {
+  #contactForm .contact-recaptcha {
+    transform: scale(.85);
+    transform-origin: center top;
+    margin-bottom: -11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-page #banner .scroll-down span { animation: none; }
+}
