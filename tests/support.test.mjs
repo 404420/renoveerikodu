@@ -92,3 +92,23 @@ test('all public language pages load the shared assistant in order without AI la
     }
   }
 });
+
+test('parquet damage takes priority over an installation-price shortcut in all languages',()=>{
+  const examples={et:['2 täket parketis, mis hind?','Parketil kriimud, mis maksab?','laminaadi parandus hind'],en:['Two dents in the parquet, what price?','Scratches on laminate, cost?','How much to repair my hardwood floor?'],ru:['Две вмятины в паркете, сколько стоит?','Царапины на ламинате, цена?','Сколько стоит ремонт паркета?']};
+  for(const [language,questions] of Object.entries(examples)){
+    const e=engine(language),state=e.createState();
+    for(const question of questions){
+      const result=e.answer(question,state);
+      assert.equal(result.html,e.copy.topics.repair,question);
+      assert.ok(result.suggestions.includes(e.copy.quote),question);
+      assert.equal(state.pending.length,0);assert.equal(state.last.length,0);assert.equal(state.rows.length,0);
+    }
+  }
+  const e=engine(),state=e.createState();
+  assert.match(ask(e,'parketi paigaldus 30 m²',state),/360 €/);
+  assert.equal(ask(e,'2 täket parketis, mis hind?',state),e.copy.topics.repair);
+  assert.equal(state.rows.length,0);
+  assert.doesNotMatch(ask(e,'30 m²',state),/360 €/);
+  assert.match(ask(e,'parketi paigaldus ujuvalt 30 m²'),/390 €/);
+  assert.match(ask(e,'laminaatparketi paigaldus 30 m²'),/390 €/);
+});
