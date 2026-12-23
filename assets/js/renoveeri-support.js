@@ -187,6 +187,23 @@
       }
       if (/^(?:tere|tervist|hei|hello|hi|привет|здравствуйте)[!.\s]*$/.test(s)) return response('welcome',c.chips);
       if (/^(?:aitah|tanud|thanks|thank you|спасибо)[!.\s]*$/.test(s)) return {html:messages.thanks,suggestions:[c.quote,c.phone]};
+      // Damage is not a new-floor installation. Check it before price shortcuts,
+      // and discard any pending installation quantity from the previous turn.
+      var floorMention=/(?:parket|lamina|porand|floor|hardwood|parquet|паркет|ламинат|деревянн[а-я]* пол)/.test(s);
+      var damage=({
+        et:/(?:^|[^a-z])(?:tak(?:e|k)[a-z]*|kriim[a-z]*|mol[kg][a-z]*|viimistlusvig[a-z]*)(?=$|[^a-z])/,
+        en:/\b(?:dent(?:s|ed)?|scratch(?:es|ed|ing)?|scuff(?:s|ed|ing)?|gouge(?:s|d)?)\b/,
+        ru:/(?:царап|вмят|скол|поврежд)/
+      }[lang]).test(s);
+      var floorRepair=({
+        et:/(?:parket[a-z]*|lamina[a-z]*|porand[a-z]*)\s+(?:koht)?parand[a-z]*|(?:koht)?parand(?:us|amine|ada)\s+(?:parket[a-z]*|lamina[a-z]*|porand[a-z]*)/,
+        en:/\b(?:parquet|laminate|floor(?:ing)?|hardwood)\s+(?:spot\s+)?repair\b|\brepair(?:ing)?\s+(?:(?:the|my)\s+)?(?:parquet|laminate|floor(?:ing)?|hardwood)\b/,
+        ru:/(?:ремонт|реставрац[а-я]*|восстановлен[а-я]*)\s+(?:паркет[а-я]*|ламинат[а-я]*|пол[а-я]*)|(?:паркет[а-я]*|ламинат[а-я]*)\s+(?:ремонт|реставрац[а-я]*|восстановлен[а-я]*)/
+      }[lang]).test(s);
+      if(floorRepair || damage && (floorMention || !ids.length)) {
+        state.pending=[];state.last=[];state.rows=[];
+        return response('repair');
+      }
       var matched=intents.slice(4).filter(function (intent) {return intent[1].test(s);});
       // A quote request with a work and quantity should still receive an estimate.
       var asksPrice=/(?:hind|hinnang|maksab|maksumus|price|cost|estimate|цен|стоим|стоит)/.test(s);
