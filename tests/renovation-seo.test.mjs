@@ -63,7 +63,17 @@ for (const [language, route] of Object.entries(routes)) {
     assert.match(page, /data-recaptcha-widget/);
     assert.match(page, /type="file"[^>]+multiple/);
     assert.match(page, /id="tallinna-linnaosad"/);
-    assert.match(page, /<link rel="preload" as="image" href="\/images\/parketi-paigaldus-tallinn-renoveerikodu-elutuba\.jpeg\.optimized\.webp" fetchpriority="high">/);
+    const preload = page.match(/<link rel="preload" as="image"[^>]+>/)?.[0];
+    const hero = page.match(/<img class="rk-cover"[^>]+>/)?.[0];
+    assert.ok(preload && hero);
+    const candidates = hero.match(/srcset="([^"]+)"/)[1];
+    assert.ok(preload.includes('imagesrcset="' + candidates + '"'));
+    assert.ok(preload.includes('href="' + hero.match(/src="([^"]+)"/)[1] + '"'));
+    assert.ok(preload.includes('fetchpriority="high"') && hero.includes('fetchpriority="high"'));
+    for (const candidate of candidates.split(',')) {
+      const file = candidate.trim().split(/\s+/)[0];
+      assert.ok(readFileSync(new URL('..' + file, import.meta.url)).length > 0);
+    }
     for (const script of page.matchAll(/<script[^>]+src="\/assets\/js\/[^"]+"[^>]*>/g)) {
       assert.match(script[0], /\bdefer\b/);
     }
@@ -90,7 +100,8 @@ test('calculator totals decimal quantities, handles blank rows and clears stale 
   const events = {};
   const fields = prices.map((price) => ({ valueAsNumber: NaN, dataset: { unitPrice: String(price) } }));
   const fieldset = { disabled: true, querySelectorAll: () => fields };
-  const form = { querySelector: () => fieldset, addEventListener: (key, fn) => { events[key] = fn; } };
+  const completions = [];
+  const form = { dispatchEvent: event => completions.push(event.type), querySelector: () => fieldset, addEventListener: (key, fn) => { events[key] = fn; } };
   const output = {
     textContent: '',
     getAttribute: (key) => ({ 'data-empty-en': 'Enter a quantity', 'data-prefix-en': 'Starting at' }[key])
@@ -99,7 +110,7 @@ test('calculator totals decimal quantities, handles blank rows and clears stale 
     documentElement: { lang: 'en' },
     getElementById: (id) => id === 'renovation-calculator' ? form : output
   };
-  runInNewContext(read('assets/js/renovation-calculator.js'), { document });
+  runInNewContext(read('assets/js/renovation-calculator.js'), { document, Event });
   assert.equal(fieldset.disabled, false);
   let prevented = false;
   const event = { preventDefault() { prevented = true; } };
@@ -111,6 +122,7 @@ test('calculator totals decimal quantities, handles blank rows and clears stale 
   fields[3].valueAsNumber = 1.01;
   events.submit(event);
   assert.equal(output.textContent, 'Starting at €106.10');
+  assert.deepEqual(completions, ['rk:estimate']);
   events.input();
   assert.equal(output.textContent, '');
 });

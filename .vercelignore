@@ -1,0 +1,7 @@
+api/
+admin/
+**/*.php
+**/*.sql
+**/*.zip
+uploads/
+backup/

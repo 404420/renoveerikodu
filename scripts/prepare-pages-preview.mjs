@@ -3,7 +3,8 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const SITE = path.resolve(ROOT, process.argv[2] ?? "_site");
-const PREFIX = `/${(process.argv[3] ?? "/renoveerikodu/").replace(/^\/+|\/+$/g, "")}/`;
+const prefixPath = (process.argv[3] ?? "/renoveerikodu/").replace(/^\/+|\/+$/g, "");
+const PREFIX = prefixPath ? "/" + prefixPath + "/" : "/";
 const BASE = "https://www.renoveerikodu.ee";
 if (SITE === ROOT || !fs.existsSync(SITE)) throw new Error("Pass an existing staged directory, never the source repository.");
 
@@ -28,7 +29,7 @@ for (const file of publicFiles) if (file.endsWith(".html")) {
 }
 
 function rewriteUrl(value, source) {
-  if (!value || /^(?:#|mailto:|tel:|data:|javascript:)/i.test(value) || value.startsWith(PREFIX)) return value;
+  if (!value || /^(?:#|mailto:|tel:|data:|javascript:)/i.test(value) || (PREFIX !== "/" && value.startsWith(PREFIX))) return value;
   let url;
   try { url = new URL(value.replaceAll("&amp;", "&"), `${BASE}/${source}`); } catch { return value; }
   if (!["www.renoveerikodu.ee", "renoveerikodu.ee"].includes(url.hostname)) return value;
@@ -56,8 +57,8 @@ for (const file of files) {
     if (!hasRobots) html = html.replace(/<\/head>/i, '<meta name="robots" content="noindex, nofollow">\n</head>');
     html = html.replace(/<(a|img|script|link|source)\b[^>]*>/gi, (tag, name) => {
       if (name.toLowerCase() === "link" && /\brel\s*=\s*(["'])(?:canonical|alternate)\1/i.test(tag)) return tag;
-      return tag.replace(/\b(href|src|srcset)\s*=\s*(["'])(.*?)\2/gi, (attribute, key, quote, value) => {
-        const rewritten = key.toLowerCase() === "srcset" && !value.startsWith("data:")
+      return tag.replace(/\b(href|src|srcset|imagesrcset)\s*=\s*(["'])(.*?)\2/gi, (attribute, key, quote, value) => {
+        const rewritten = ["srcset", "imagesrcset"].includes(key.toLowerCase()) && !value.startsWith("data:")
           ? value.split(",").map((item) => item.trim().replace(/^(\S+)/, (url) => rewriteUrl(url, relative))).join(", ")
           : rewriteUrl(value, relative);
         return `${key}=${quote}${rewritten}${quote}`;

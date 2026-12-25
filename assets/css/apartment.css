@@ -1,0 +1,135 @@
+.apartment-page .apartment-inquiry{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem;background:#f4f7f6;border:1px solid #d5e3df;border-radius:8px;padding:2rem;margin:0 0 2.5rem;scroll-margin-top:5rem}
+.apartment-page .apartment-inquiry > *{min-width:0}
+.apartment-page .apartment-inquiry h2{letter-spacing:.07em;line-height:1.5}
+.apartment-page .apartment-inquiry p{margin-bottom:1.2rem}
+.apartment-page .apartment-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.apartment-page .apartment-form-grid label{font-size:.9rem;letter-spacing:normal;text-transform:none;color:#273c36;margin:0}
+.apartment-page .apartment-form-grid label span{font-size:.8rem;font-weight:400}
+.apartment-page .apartment-form-grid input,.apartment-page .apartment-form-grid textarea{display:block;box-sizing:border-box;width:100%;margin-top:.4rem;background:#fff;border:1px solid #98afa7;border-radius:4px;color:#243a32;font:inherit;font-size:1rem;padding:.75rem;min-height:48px}
+.apartment-page .apartment-form-grid input:focus,.apartment-page .apartment-form-grid textarea:focus{outline:2px solid #187662;outline-offset:2px;border-color:#187662;box-shadow:none}
+.apartment-page .apartment-form-grid textarea{resize:vertical}
+.apartment-page .apartment-form-wide{grid-column:1/-1}
+.apartment-page .contact-recaptcha{min-height:78px;max-width:100%}
+.apartment-page .apartment-form-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1rem}
+.apartment-page .apartment-file-label{position:relative;overflow:hidden;cursor:pointer;margin:0}
+.apartment-page .apartment-file-label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.apartment-page .apartment-file-label:focus-within{outline:2px solid #187662;outline-offset:2px}
+.apartment-page .apartment-form-privacy,.apartment-page #inquiry-help{font-size:.83rem;line-height:1.6}
+.apartment-page .apartment-form-privacy{margin:1rem 0 0}
+.apartment-page #contactMessage:not([hidden]){padding:.9rem;background:#e6f3ec;border:1px solid #a8c7b7;border-radius:4px;color:#203e30;margin-bottom:1rem}
+.apartment-page #contactForm .file-preview-item{color:#273c36;background:#e7eeeb;border-color:#b7c8c1}
+.apartment-page #contactForm .file-preview-size{color:#4c635a}
+.apartment-page #contactForm .file-preview-icon,.apartment-page #contactForm .file-preview-remove{color:#273c36;background:#fff;border-color:#98afa7}
+.apartment-page .apartment-mobile-actions{display:none}
+@media(max-width:736px){
+ .apartment-page #main > header{padding-top:4.5em;padding-bottom:2em}
+ .apartment-page #main > header .apartment-hero-actions{display:grid;grid-template-columns:1fr;max-width:24rem;margin:0 auto}
+ .apartment-page .apartment-inquiry{grid-template-columns:1fr;gap:1rem;padding:1.25rem}
+ .apartment-page .apartment-inquiry h2{font-size:1.15rem}
+ .apartment-page .apartment-form-grid{grid-template-columns:1fr}
+ .apartment-page .apartment-form-actions{align-items:stretch}
+ .apartment-page .apartment-form-actions > *{width:100%;text-align:center}
+ .apartment-page{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ .apartment-page .apartment-mobile-actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;position:fixed;inset:auto 0 0;z-index:1000;padding:.65rem .75rem calc(.65rem + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #cddbd5;box-shadow:0 -3px 15px #172d251a}
+ .apartment-page .apartment-mobile-actions a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:.5rem;border:1px solid #187662;border-radius:4px;text-decoration:none;color:#145744;font-size:.8rem;letter-spacing:.03em;font-weight:700;text-transform:uppercase;text-align:center}
+ .apartment-page .apartment-mobile-actions a:last-child{background:#187662;color:#fff}
+ .apartment-page #ai-bubble.rk-support-launcher{bottom:calc(90px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:480px){.apartment-page .wrapper > .inner{width:calc(100% - 1rem)}.apartment-page .apartment-inquiry{padding:1rem 0;border:0;border-radius:0;background:transparent}.apartment-page .apartment-form-grid{padding:0}.apartment-page .contact-recaptcha{width:304px}}
+#kalkulaator, #hind, #projektid, #tallinna-linnaosad { scroll-margin-top: 5rem; }
+#renovation-calculator fieldset { border: 0; padding: 0; margin: 0; }
+#renovation-calculator legend { padding: 0; margin-bottom: .75rem; font-weight: 600; }
+#renovation-calculator button { margin-top: 1rem; }
+#renovation-estimate { display: block; min-height: 3.5em; margin-top: .75rem; font-weight: 600; }
+.apartment-page dt { font-weight: 700; }
+.apartment-page dd { margin: 0 0 1em; }
+
+.apartment-page { color:#253b34; background:#fff; font:400 1rem/1.65 "Segoe UI",Arial,sans-serif; letter-spacing:0 }
+.apartment-page #header { background:#17392f; height:3.75rem; padding-inline:clamp(.65rem,4vw,5rem); box-sizing:border-box }
+.apartment-page #header .site-title a { font-size:1.04rem; letter-spacing:.02em; font-weight:700; color:white }
+.apartment-page #header .site-title a:before { width:3.4rem; height:2.4rem; background-image:url("/images/logo-128.webp") }
+.apartment-page #header .language-switcher { background:transparent; border-color:#688479 }
+.apartment-page #header .language-switcher a[aria-current] { background:#dcebdd; color:#17392f }
+.apartment-page #page-wrapper { padding-top:3.75rem }
+.apartment-page #main { padding-top:0 }
+.apartment-page #main > .rk-hero { position:relative; isolation:isolate; text-align:left; color:white; background:#203d32; padding:clamp(2.5rem,5vw,6rem) max(5vw,calc((100vw - 83rem)/2)); }
+.rk-cover,.rk-hero:before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 54%; z-index:-2 }
+.rk-hero:before { content:""; background:linear-gradient(90deg,rgba(8,28,21,.91),rgba(8,28,21,.71) 49%,rgba(8,28,21,.25)); z-index:-1 }
+.rk-hero-inner { display:grid; grid-template-columns:minmax(0,58fr) minmax(0,42fr); gap:clamp(2rem,4vw,5rem); align-items:center }
+.apartment-page #main .rk-hero h1 { font-size:clamp(2.7rem,4.7vw,5.25rem); letter-spacing:-.05em; text-transform:none; line-height:1.04; color:white; margin:0 0 1.25rem; text-wrap:balance }
+.apartment-page #main .rk-hero p { font:inherit; letter-spacing:normal; text-transform:none; margin:0 0 .65rem }
+.apartment-page #main .rk-kicker { font-weight:700; font-size:.78rem; letter-spacing:.13em; color:#d5ead9; margin:0 0 1.25rem }
+.rk-intro { max-width:45rem }
+.apartment-page .button,.apartment-page button { min-height:44px; height:auto; line-height:1.4; letter-spacing:.01em; text-transform:none; padding:.75rem 1.05rem; border-radius:.4rem }
+.rk-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; margin:1.45rem 0 }
+.apartment-page #main .rk-actions .button { color:#fff; box-shadow:inset 0 0 0 1px #ffffff90 }
+.apartment-page #main .rk-actions .primary { background-color:#d1ebcb!important; color:#193625!important; box-shadow:none }
+.rk-actions > a:last-child { color:white; font-size:.94rem; padding:.6rem 0; text-decoration:underline; text-underline-offset:.2em; border:0 }
+.rk-benefits { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem 1rem; padding:1.2rem 0 0; margin:1.2rem 0 0; list-style:none; border-top:1px solid #ffffff50; font-size:.92rem }
+.rk-benefits li { padding:0 0 0 1.4rem; position:relative }
+.rk-benefits li:before { content:"✓"; color:#bfe5b9; position:absolute; left:0; font-weight:700 }
+.rk-reviews { padding:clamp(1.25rem,2.4vw,2.25rem); margin:0; border-radius:1rem; background:rgba(248,251,246,.97); color:#243b32; box-shadow:0 12px 40px #06190c33; min-width:0 }
+.rk-avatar-group { display:flex; margin-bottom:.75rem; padding-left:.25rem }
+.rk-avatar-group span { border:2px solid #f8fbf6; background:#bed6bd; color:#253b34; border-radius:50%; width:2.25rem; height:2.25rem; display:grid; place-items:center; margin-left:-.25rem; font-size:.78rem; font-weight:700 }
+.rk-avatar-group span:nth-child(even) { background:#e9dfc6 }
+.apartment-page #main .rk-reviews h2 { font-size:clamp(1.5rem,2.1vw,2.2rem); text-transform:none; letter-spacing:-.04em; color:inherit; margin:0; line-height:1.2 }
+.apartment-page #main .rk-reviews > p { font-size:.9rem; margin:.2rem 0 }
+.rk-more { display:inline-block; font-size:.9rem; font-weight:600; color:#24513d; padding:.4rem 0; border:0; text-decoration:underline }
+.rk-review { border-top:1px solid #c9d6cb; padding:.85rem 0 .35rem; margin-top:.4rem }
+.rk-byline { display:flex; justify-content:space-between; gap:.5rem; align-items:center; flex-wrap:wrap }
+.rk-byline strong { color:#183c2b }
+.rk-stars { color:#996713; letter-spacing:.08em }
+.apartment-page #main .rk-review p { font-size:.96rem; line-height:1.5; margin:.45rem 0 }
+.rk-controls { display:flex; align-items:center; gap:.9rem; justify-content:flex-end; font-size:.85rem; font-variant-numeric:tabular-nums }
+.apartment-page .rk-controls button { border:1px solid #95afa0; color:#204633!important; width:44px; min-width:44px; flex:0 0 44px; height:44px; padding:0; font-size:1.5rem; box-shadow:none; border-radius:50% }
+.rk-controls span { white-space:nowrap }
+.rk-controls[hidden],.rk-review[hidden] { display:none }
+.apartment-page .wrapper.style5 { background:#fff; color:#284235; padding:0 0 4rem }
+.apartment-page .wrapper > .inner { width:min(72rem,90%); margin:auto }
+.apartment-page .inner > section { margin:0; padding:clamp(2rem,4vw,4rem) 0; border-bottom:1px solid #d5e0d7 }
+.apartment-page .inner h2,.apartment-page .inner h3 { text-transform:none; letter-spacing:-.025em; color:#183c2b; line-height:1.24 }
+.apartment-page .inner h2 { font-size:clamp(1.65rem,3vw,2.65rem); margin:0 0 1rem }
+.apartment-page .inner p { max-width:78ch; margin:0 0 1rem }
+.service-grid,.stage-gallery,.apartment-stages,.apartment-process { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem 2rem }
+.stage-gallery { grid-template-columns:repeat(4,minmax(0,1fr)); margin:1.5rem 0 }
+.apartment-page figure { margin:0 }
+.stage-gallery img,.service-grid img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:.5rem; margin-bottom:.65rem }
+.apartment-page [id] { scroll-margin-top:4.7rem }
+.apartment-page .inner .case-study-breadcrumb { padding:1.25rem 0; color:#345847; font-size:.88rem }
+.apartment-page .inner details { border-top:1px solid #cbdbd0; padding:.85rem 0 }
+.apartment-page summary { cursor:pointer; font-weight:650 }
+.apartment-page .inner details p { margin:.6rem 0 }
+.apartment-page .inner .apartment-inquiry { padding:clamp(1rem,3vw,2.5rem); margin:2rem 0 0 }
+.apartment-page #main .apartment-form-actions .primary { background:#215e46; color:white!important }
+.apartment-page .rk-price { table-layout:fixed; width:100%; margin:1rem 0; font-size:.96rem }
+.rk-price caption { text-align:left; font-weight:bold; margin-bottom:.5rem }
+.apartment-page .rk-price :is(th,td) { padding:.65rem .45rem; overflow-wrap:anywhere; text-align:left }
+.rk-price thead th:nth-child(2),.rk-price thead th:nth-child(3){width:16%}
+.apartment-page :focus-visible { outline:3px solid #997116; outline-offset:3px }
+@media(max-width:850px) {
+ .rk-hero-inner { grid-template-columns:1fr; gap:1.5rem }
+ .rk-intro { max-width:none }.rk-benefits{ margin-top:.8rem }
+ .apartment-page #main .rk-kicker { display:none }
+ .apartment-page #main > .rk-hero { padding:2rem 5% }
+ .rk-hero:before { background:linear-gradient(180deg,#0c211ae3,#102d21c7 60%,#132a1d9e) }
+}
+@media(max-width:736px) {
+ .apartment-page #header .site-title a { font-size:.8rem }.apartment-page #header .site-title a:before { width:2rem }
+ .apartment-page .wrapper > .inner { width:90% }
+ .rk-benefits,.apartment-stages,.apartment-process,.service-grid { grid-template-columns:1fr }
+ .stage-gallery { grid-template-columns:1fr 1fr }
+ .apartment-page .rk-actions { display:grid; grid-template-columns:1fr 1fr }.rk-actions a:first-child{grid-column:1/-1}
+ .apartment-page #main .rk-hero h1 { font-size:clamp(2.5rem,9vw,3.8rem) }
+ .apartment-page:has(.analytics-consent:not([hidden]),#ai-chat:not([hidden]),.apartment-inquiry:focus-within) .apartment-mobile-actions,.apartment-page.is-menu-visible .apartment-mobile-actions,.apartment-page .apartment-mobile-actions[hidden]{display:none}
+}
+@media(prefers-reduced-motion:reduce){.apartment-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Reserve the initial review layout while deferred scripts are loading. */
+@media (scripting:enabled) {
+  .rk-reviews:not([data-ready]) .rk-controls { display:flex; visibility:hidden }
+  .rk-reviews:not([data-ready]) .rk-review:nth-child(n+3) { display:none }
+}
+@media (scripting:enabled) and (max-width:850px) {
+  .rk-reviews:not([data-ready]) .rk-review:nth-child(n+2) { display:none }
+}
