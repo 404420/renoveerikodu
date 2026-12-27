@@ -112,6 +112,9 @@
 #renovation-estimate { display: block; min-height: 3.5em; margin-top: .75rem; font-weight: 600; }
 .apartment-page dt { font-weight: 700; }
 .apartment-page dd { margin: 0 0 1em; }
+.renovation-planner { margin-bottom: 2rem; }
+#remondiplaan { scroll-margin-top: 5rem; }
+#transfer-estimate[hidden] { display: none; }
 </style>
 <script type="application/ld+json">
 {
@@ -364,11 +367,17 @@
 <header>
 <h1>Korteri remont Tallinnas ja Harjumaal</h1>
 <p>Renoveeri Kodu nime all teeb korteriremonti RK Meistrid OÜ. Korraldame kokkulepitud tööd värskendusremondist täisremondini.</p>
-<div class="apartment-hero-actions"><a href="#hinnaparing" class="button primary">Küsi tasuta pakkumist</a><a href="tel:+37255515783" class="button">Helista 5551 5783</a></div>
+<div class="apartment-hero-actions"><a class="button" href="#remondiplaan">Planeeri remonti</a><a href="#hinnaparing" class="button primary">Küsi tasuta pakkumist</a><a href="tel:+37255515783" class="button">Helista 5551 5783</a></div>
 <p class="apartment-hero-note">3-aastane garantii ettevõtte tehtud töödele vastavalt kokkulepitud tingimustele.</p>
 </header>
 <section class="wrapper style5">
 <div class="inner">
+<section aria-labelledby="remondiplaan" class="renovation-planner">
+<h2 id="remondiplaan">Millist remonti plaanid?</h2>
+<details><summary>Värskendan seinu või põrandat</summary><p>Mõõda värvitavad seinad ja uue põrandakatte pind eraldi. Kalkulaatoris saad valida tööd ja lisada tulemuse oma päringule.</p><p><a href="#kalkulaator">Arvuta valitud tööde hind</a></p></details>
+<details><summary>Renoveerin tervet korterit</summary><p>Alusta tööde järjekorrast. Kirjelda päringus, millised ruumid remonti vajavad ja kas plaanid muuta torustikku, elektrit või ruumijaotust.</p><p><a href="#protsess">Vaata tööde järjekorda</a> · <a href="#hinnaparing">Koosta hinnapäring</a></p></details>
+<details><summary>Soovin näha tehtud töid</summary><p>Vaata vannitoa plaatimise ja LED-valgustuse näiteid ning kirjelda, millist tulemust oma kodus soovid.</p><p><a href="#projektid">Vaata projektinäiteid</a></p></details>
+</section>
 <ul class="apartment-trust" aria-label="Teenuse eelised">
 <li>3-aastane garantii ettevõtte tehtud töödele vastavalt kokkulepitud tingimustele</li>
 <li>Tallinn ja Harjumaa</li>
@@ -459,14 +468,15 @@
 <fieldset disabled>
 <legend>Tööde kogused ja ühikute alghinnad</legend>
 <div class="apartment-form-grid">
-<label for="renovation-quantity-0">Pahteldus ja lihvimine (m²) <span>· 9 €/m²</span><input id="renovation-quantity-0" name="quantity-0" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="9"></label>
-<label for="renovation-quantity-1">Värvimine, 2 kihti (m²) <span>· 8 €/m²</span><input id="renovation-quantity-1" name="quantity-1" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="8"></label>
-<label for="renovation-quantity-2">Laminaatparketi paigaldus (m²) <span>· 13 €/m²</span><input id="renovation-quantity-2" name="quantity-2" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="13"></label>
-<label for="renovation-quantity-3">Põrandaliistu paigaldus (jm) <span>· 5 €/m</span><input id="renovation-quantity-3" name="quantity-3" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="5"></label>
+<label for="renovation-quantity-0">Pahteldus ja lihvimine (m²) <span>· alates 9 €/m²</span><input id="renovation-quantity-0" name="quantity-0" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="9"></label>
+<label for="renovation-quantity-1">Värvimine, 2 kihti (m²) <span>· alates 8 €/m²</span><input id="renovation-quantity-1" name="quantity-1" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="8"></label>
+<label for="renovation-quantity-2">Laminaatparketi paigaldus (m²) <span>· alates 13 €/m²</span><input id="renovation-quantity-2" name="quantity-2" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="13"></label>
+<label for="renovation-quantity-3">Põrandaliistu paigaldus (jm) <span>· alates 5 €/m</span><input id="renovation-quantity-3" name="quantity-3" type="number" inputmode="decimal" min="0" max="99999" step="0.01" data-unit-price="5"></label>
 </div>
 <button class="button" type="submit">Arvuta alghind</button>
 </fieldset>
 <output id="renovation-estimate" role="status" aria-live="polite" data-empty-et="Sisesta vähemalt ühe töö kogus." data-empty-en="Enter a quantity for at least one task." data-empty-ru="Укажите объём хотя бы одного вида работ." data-prefix-et="Valitud tööd alates" data-prefix-en="Selected work from" data-prefix-ru="Выбранные работы от"></output>
+<button type="button" id="transfer-estimate" class="button" hidden>Lisa arvutus hinnapäringule</button>
 </form>
 <noscript><p>Alghinna leidmiseks korruta iga valitud töö kogus toodud ühikuhinnaga ja liida summad.</p></noscript>
 </section>
@@ -570,6 +580,6 @@
 <script defer src="/assets/js/renoveeri-support.js?v=20261016"></script>
 <script defer src="/assets/js/renoveeri-ai-chat.js?v=20261016"></script>
 <nav class="apartment-mobile-actions" aria-label="Kiire kontakt"><a href="tel:+37255515783">Helista</a><a href="#hinnaparing">Küsi pakkumist</a></nav>
-<script defer src="/assets/js/renovation-calculator.js?v=20261203"></script>
+<script defer src="/assets/js/renovation-calculator.js?v=20261203b"></script>
 </body>
 </html>
