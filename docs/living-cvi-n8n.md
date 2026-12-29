@@ -1,0 +1,13 @@
+# RK Meistrid — n8n Living CVI ühendus
+Need kaks imporditavat alamtöövoogu töötavad ainult RK Meistrite e-posti sisuloome rolliga. Need ei käivita kampaaniaid, ei sisalda saatmisfunktsiooni, ajastusi, kontakte ega API võtmeid. Olemasolevat mitme ettevõtte automatiseerimist ei asendata. AI Angels ei tohi neid alamtöövooge kutsuda.
+
+## Kasutuselevõtt pärast PHP mooduli paigaldamist
+1. Kontrolli [admini paigaldusjuhendit](living-cvi.md) ja kinnita aktiivne RK profiil.
+2. Impordi n8n keskkonda [kontekst](../scripts/n8n/rk-brand-context.json) ja [kontroll](../scripts/n8n/rk-brand-check.json). Ära ühenda ega aktiveeri olemasolevat saatmisharu testimise ajal.
+3. Loo adminis email-rolli võti. Loo n8n Credential tüübiga Header Auth: Name = Authorization, Value = Bearer koos tühiku ja tegeliku võtmega. Vali sama salajane credential mõlemas RK Brand API sõlmes. Ära pane võtit JSON-i, prompti ega logisse.
+4. Piira alamtöövoogude kutsumisõigus RK sisuloome töövoole. Enne mustandi loomist kutsu konteksti workflow ühe itemiga `{"tenant":"rk-meistrid","role":"email"}` (Execute Sub-workflow, oota tulemust). Lisa saadud profile ja role_guidance sisuloome juhistesse; säilita revision sama mustandi kõrval.
+5. Mustandi kontrolliks kutsu teist alamtöövoogu ühe itemiga: tenant = rk-meistrid, role = email, revision = sama konteksti versioon, content = teksti või HTML-i mustand (1–60000 UTF-8 baiti). Ära edasta saajate andmeid. Kontrolli tulemus peab jõudma sisulise inimese ülevaatuseni, mitte otse saatmisse. `contentApproved:false` ja `sendAllowed:false` on tahtlikud ka siis, kui reeglikontroll ei leidnud vigu. Senine nõusoleku, loobumise ja kinnituse kontroll jääb muutmata.
+6. HTTP viga, vale tenant/roll, aegunud revision, kontrolli leid või puuduva credentiali viga peatab töövoo. Ära kasuta Continue On Fail ega Ignore SSL Issues. Kordustest: lubatud RK kontekst, korrektne testmustand, vale bränd, aegunud revision ning tahtlikult vale garantii. Kontrolli adminis vastava rolli lugemis- ja kontrolliaega. Alles pärast tegeliku testi ja inimese ülevaatuse kinnitamist ühenda RK sisuloome töövoog.
+7. Kontrolli n8n versioonis importi ja HTTP redirekti keelamist; eksport on mall, mitte kinnitus aktiivse instantsi ühendamisest. Vältimaks tarbetut sisulogimist on alamtöövoogudes automaatne edukate, vigaste ja käsitsi käivitatud tööde salvestus välja lülitatud; kontrolli ka ülemise töövoo ja serveri logiseadistust.
+
+Teiste rollide (reklaam, SEO, klienditeenindus, pakkumised, sotsiaalmeedia) jaoks on olemas rollipõhine Python klient ja sama API; pakkumiste puhul nõutakse lisaks hinnakirja snapshot'i. Neid ei ühendata e-posti võtmega.

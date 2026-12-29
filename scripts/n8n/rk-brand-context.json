@@ -1,0 +1,118 @@
+{
+  "name": "RK Meistrid • Living CVI • context",
+  "active": false,
+  "nodes": [
+    {
+      "id": "a5ef2089-43cf-47c9-8a0a-b3ebb9c3e1f5",
+      "name": "Called by RK workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "416c5ad5-bc8e-4de0-850d-8175120aade9",
+      "name": "Validate RK input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nif (items.length !== 1) throw new Error('Exactly one RK item required.');\nconst j = items[0].json;\nif (j.tenant !== 'rk-meistrid' || j.role !== 'email') throw new Error('Wrong tenant or role.');\nreturn [{json: {tenant:'rk-meistrid', role:'email'}}];"
+      }
+    },
+    {
+      "id": "d7e0f0ee-edb7-4fe6-9e03-44d508b2cadf",
+      "name": "RK Brand API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://www.renoveerikodu.ee/admin/brand-api",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fe6182a2-e140-4202-866b-090ee8143434",
+      "name": "Verify RK response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        750,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nif (items.length !== 1) throw new Error('Exactly one RK item required.');\nconst j = items[0].json;\nif (j.tenant !== 'rk-meistrid' || j.role !== 'email') throw new Error('Wrong tenant or role.');\nif (j.schema_version !== 1 || !Number.isSafeInteger(j.revision) || j.revision < 1 || j.must_review !== true || !j.profile || typeof j.profile !== 'object' || Array.isArray(j.profile) || typeof j.role_guidance !== 'string' || !j.role_guidance.trim()) throw new Error('Unexpected RK brand context.');\nreturn [{json: {tenant:j.tenant, role:j.role, revision:j.revision, profile:j.profile, role_guidance:j.role_guidance, must_review:true}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Called by RK workflow": {
+      "main": [
+        [
+          {
+            "node": "Validate RK input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate RK input": {
+      "main": [
+        [
+          {
+            "node": "RK Brand API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RK Brand API": {
+      "main": [
+        [
+          {
+            "node": "Verify RK response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {}
+}
