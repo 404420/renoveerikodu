@@ -1,0 +1,121 @@
+{
+  "name": "RK Meistrid • Living CVI • check",
+  "active": false,
+  "nodes": [
+    {
+      "id": "e33021b1-20af-4e58-b726-170119f653e0",
+      "name": "Called by RK workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "bac3a148-289d-4d9f-abc9-430afc0f0956",
+      "name": "Validate RK input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nif (items.length !== 1) throw new Error('Exactly one RK item required.');\nconst j = items[0].json;\nif (j.tenant !== 'rk-meistrid' || j.role !== 'email') throw new Error('Wrong tenant or role.');\nif (!Number.isSafeInteger(j.revision) || j.revision < 1 || typeof j.content !== 'string' || !j.content.trim() || Buffer.byteLength(j.content,'utf8') > 60000) throw new Error('Invalid brand revision or draft.');\nreturn [{json: {revision:j.revision, content:j.content}}];"
+      }
+    },
+    {
+      "id": "6d34e88b-9dbe-40a8-8157-f38bdd5170fa",
+      "name": "RK Brand API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.renoveerikodu.ee/admin/brand-api",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({revision: $json.revision, content: $json.content}) }}"
+      }
+    },
+    {
+      "id": "aff9e417-716e-4e2b-919d-eed9dacd5b68",
+      "name": "Verify RK response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        750,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nif (items.length !== 1) throw new Error('Exactly one RK item required.');\nconst j = items[0].json;\nif (j.tenant !== 'rk-meistrid' || j.role !== 'email') throw new Error('Wrong tenant or role.');\nconst expected = $('Validate RK input').first().json.revision;\nif (j.revision !== expected || j.must_review !== true || !Array.isArray(j.findings) || !['no_flags','review','blocked'].includes(j.status)) throw new Error('Unexpected RK brand check.');\nif (j.status !== 'no_flags' || j.findings.length !== 0) throw new Error('RK draft needs correction or review. Do not send.');\nreturn [{json: {tenant:j.tenant, role:j.role, revision:j.revision, status:j.status, findings:[], must_review:true, contentApproved:false, sendAllowed:false}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Called by RK workflow": {
+      "main": [
+        [
+          {
+            "node": "Validate RK input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate RK input": {
+      "main": [
+        [
+          {
+            "node": "RK Brand API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RK Brand API": {
+      "main": [
+        [
+          {
+            "node": "Verify RK response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {}
+}
