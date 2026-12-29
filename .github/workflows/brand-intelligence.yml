@@ -1,0 +1,41 @@
+name: Brand Intelligence regression
+on:
+  push:
+    branches: [main, 'rk-living-cvi*']
+  pull_request:
+    paths:
+      - 'admin/**'
+      - 'tests/brand-intelligence.php'
+      - 'scripts/rk_brand_client.py'
+      - '.github/workflows/brand-intelligence.yml'
+permissions:
+  contents: read
+jobs:
+  brand:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: brand_ci_root
+          MYSQL_DATABASE: brand_ci
+          MYSQL_USER: brand_ci
+          MYSQL_PASSWORD: brand_ci_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          php -v
+          php -l admin/_brand.php
+          php -l admin/brand.php
+          php -l admin/brand-api.php
+          php -l admin/index.php
+          python3 -m py_compile scripts/rk_brand_client.py
+      - run: php tests/brand-intelligence.php
+        env:
+          RK_BRAND_TEST_DSN: "mysql:host=127.0.0.1;port=3306;dbname=brand_ci;charset=utf8mb4"
+          RK_BRAND_TEST_USER: brand_ci
+          RK_BRAND_TEST_PASSWORD: brand_ci_test

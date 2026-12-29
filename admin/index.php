@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/_bootstrap.php';
 require_once __DIR__ . '/_translation.php';
+require_once __DIR__ . '/_brand.php';
 
 /* ================================================================
    EMAIL CAMPAIGN SYSTEM
@@ -701,8 +702,12 @@ function quote_auto_work_items(string $message): array
     return $items;
 }
 
-function quote_default_terms(): string
+function quote_default_terms(PDO $pdo): string
 {
+    $brand = rk_brand_defaults();
+    try { $brand = rk_brand_current($pdo)['profile']; } catch (Throwable $e) {}
+    $guarantee = (int)$brand['guarantee_years'];
+    $guaranteeText = $guarantee > 0 ? "• Teostatud töödele kehtib {$guarantee}-aastane garantii. " . $brand['guarantee_scope'] . " Materjalidele tootja tingimused.\n" : "• Garantii tingimused kinnitatakse pakkumises; materjalidele tootja tingimused.\n";
     return "• Lõplikud mahud kontrollitakse enne tööde alustamist objektil.
 "
         . "• Varjatud kahjustused ja tavapärasest mahukamad lisatööd kooskõlastatakse tellijaga enne teostamist.
@@ -711,9 +716,19 @@ function quote_default_terms(): string
 "
         . "• Materjalide lõplik valik ja toonid kooskõlastatakse enne tellimist.
 "
-        . "• Teostatud töödele kehtib 2-aastane garantii; materjalidele tootja tingimused.
-"
+        . $guaranteeText
         . "• Pakkumise koostamise ajal käibemaksu ei lisandu. Kui arveldamise ajaks tekib käibemaksukohustus, lisandub kehtiv käibemaks.";
+}
+
+function rk_admin_brand_draft_summary(PDO $pdo, string $content): string
+{
+    try {
+        $b = rk_brand_current($pdo);
+        if (trim($content) === '') return 'Bränd v' . $b['revision'] . ' · mustand on tühi.';
+        $check = rk_brand_validate($b['profile'], $content);
+        $status = ['blocked'=>'Vastuolu','review'=>'Vajab ülevaatust','no_flags'=>'Reeglipõhiseid vastuolusid ei leitud'][$check['status']];
+        return 'Bränd v' . $b['revision'] . ' · ' . $status . '. ' . implode(' ', array_column($check['findings'], 'message')) . ' Kontroll ei asenda sisulist ülevaatust.';
+    } catch (Throwable $e) { return 'Brändikontroll ei ole praegu saadaval. Ava Brand Intelligence.'; }
 }
 
 function workday_hours(string $start, string $end, int $breakMinutes = 0): float
@@ -1903,7 +1918,7 @@ if ($view === 'requests') {
                     'scope_text'=>'Pakkumine on koostatud tellija päringu põhjal. ' . trim((string)($quoteRequest['message'] ?? '')),
                     'work_items_json'=>json_encode(quote_auto_work_items((string)($quoteRequest['message'] ?? '')), JSON_UNESCAPED_UNICODE),
                     'material_items_json'=>json_encode([['description'=>'Materjalid vastavalt lõplikult kooskõlastatud töömahule','qty'=>1,'unit'=>'kompl','rate'=>0]], JSON_UNESCAPED_UNICODE),
-                    'terms_text'=>quote_default_terms(),'status'=>'draft',
+                    'terms_text'=>quote_default_terms($pdo),'status'=>'draft',
                 ];
             }
         }
@@ -1914,7 +1929,7 @@ if ($view === 'requests') {
             'valid_days'=>14,'work_time'=>'Kokkuleppel','offer_type'=>'Esialgne hinnapakkumine','duration'=>'','scope_text'=>'',
             'work_items_json'=>json_encode([['description'=>'','qty'=>1,'unit'=>'kompl','rate'=>0]], JSON_UNESCAPED_UNICODE),
             'material_items_json'=>json_encode([['description'=>'','qty'=>1,'unit'=>'kompl','rate'=>0]], JSON_UNESCAPED_UNICODE),
-            'terms_text'=>quote_default_terms(),'status'=>'draft'
+            'terms_text'=>quote_default_terms($pdo),'status'=>'draft'
         ];
     }
  } elseif ($view === 'objects') {
@@ -2213,6 +2228,7 @@ body{background:#f5f7fb;font-family:Arial,sans-serif;margin:0;padding:24px;color
       <a class="admin-tab <?= $view === 'price-list' ? 'active' : '' ?>" href="index.php?view=price-list">Hinnakiri</a>
       <a class="admin-tab <?= $view === 'workdays' ? 'active' : '' ?>" href="index.php?view=workdays">Tööpäevad</a>
       <a class="admin-tab <?= $view === 'workers' ? 'active' : '' ?>" href="index.php?view=workers">Töölised</a>
+      <a class="admin-tab" href="brand.php">Brand Intelligence</a>
       <details class="admin-menu-group" <?= in_array($view, ['calculations','statistics','email-campaigns','email-campaign','email-templates','email-settings','email-contacts','subscribers','unsubscribers'], true) ? 'open' : '' ?>>
         <summary class="admin-tab <?= in_array($view, ['calculations','statistics','email-campaigns','email-campaign','email-templates','email-settings','email-contacts','subscribers','unsubscribers'], true) ? 'active' : '' ?>">Muu</summary>
         <div class="admin-submenu">
@@ -2400,6 +2416,7 @@ $quoteWorkItems = json_decode((string)($quote['work_items_json'] ?? '[]'), true)
 $quoteMaterialItems = json_decode((string)($quote['material_items_json'] ?? '[]'), true); if (!is_array($quoteMaterialItems)) $quoteMaterialItems=[];
 ?>
 <section class="quote-shell">
+  <p class="muted"><a href="brand.php#check" target="_blank" rel="noopener">Living CVI – brändijuhend ja pakkumise kontroll</a><br><?= h(rk_admin_brand_draft_summary($pdo, (string)($quote['title']??'') . "\n" . (string)($quote['terms_text']??''))) ?></p>
   <?php if (isset($_GET['saved'])): ?><div class="quote-saved">Hinnapakkumise mustand on salvestatud.</div><?php endif; ?>
   <?php if ($quoteFormError !== ''): ?><div class="quote-error"><?= h($quoteFormError) ?></div><?php endif; ?>
   <form method="post" action="index.php?view=quote" id="quoteEditorForm"><?= rk_csrf_field() ?>
@@ -3275,6 +3292,7 @@ $quoteMaterialItems = json_decode((string)($quote['material_items_json'] ?? '[]'
   </div>
   <?php if($total>0):?><div class="email-progress" title="<?= $pct ?>%"><span style="width:<?= $pct ?>%"></span></div><div class="muted" style="margin:5px 0 18px"><?= $pct ?>% saatmisest tehtud</div><?php endif;?>
   <?php endif;?>
+  <p class="email-help"><a href="brand.php#check" target="_blank" rel="noopener">Living CVI – kontrolli kampaania teksti ja aktiivset brändijuhendit</a>. See ei muuda malli ega saatmisjärjekorda.<br><?= h(rk_admin_brand_draft_summary($pdo, (string)($c['subject']??'') . "\n" . (string)($c['html_body']??''))) ?></p>
   <form method="post" id="emailCampaignForm"><?= rk_csrf_field() ?>
     <input type="hidden" name="save_email_campaign" value="1"><input type="hidden" name="campaign_id" value="<?= (int)$c['id'] ?>"><textarea name="html_body" id="emailHtmlBody" hidden><?= h($c['html_body']??'') ?></textarea>
     <div class="email-editor-grid">
