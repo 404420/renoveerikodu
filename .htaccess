@@ -116,3 +116,13 @@ RewriteRule ^(.+?)/?$ $1.php [L]
 
 # Fall back to the static homepage. Do not route unknown URLs to WordPress/PHP.
 RewriteRule ^$ index.html [L]
+
+# UTF-8 for the two AI guides only
+<FilesMatch "^llms(-full)?\.txt$">
+  <IfModule mod_mime.c>
+    AddCharset UTF-8 .txt
+  </IfModule>
+  <IfModule mod_headers.c>
+    Header always set Content-Type "text/plain; charset=UTF-8"
+  </IfModule>
+</FilesMatch>
