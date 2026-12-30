@@ -77,7 +77,8 @@
     {
       "@type": [
         "LocalBusiness",
-        "HomeAndConstructionBusiness"
+        "HomeAndConstructionBusiness",
+        "GeneralContractor"
       ],
       "@id": "https://www.renoveerikodu.ee/#localbusiness",
       "name": "Renoveeri Kodu",
@@ -104,7 +105,12 @@
       "parentOrganization": {
         "@id": "https://www.renoveerikodu.ee/#organization"
       },
-      "description": "Мы выполняем ремонт, внутреннюю отделку, укладку плитки, фасадные, кровельные и строительные работы в Таллинне и Харьюмаа."
+      "description": "Мы выполняем ремонт, внутреннюю отделку, укладку плитки, фасадные, кровельные и строительные работы в Таллинне и Харьюмаа.",
+      "identifier": "16541086",
+      "logo": "https://www.renoveerikodu.ee/images/logo-256.webp",
+      "hasOfferCatalog": {
+        "@id": "https://www.renoveerikodu.ee/hinnakiri#offercatalog"
+      }
     },
     {
       "@type": "Person",
@@ -163,6 +169,40 @@
       "url": "https://www.renoveerikodu.ee/images/elerilipping.jpg",
       "contentUrl": "https://www.renoveerikodu.ee/images/elerilipping.jpg",
       "caption": "Eleri Lipping — руководитель отдела продаж Renoveeri Kodu"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.renoveerikodu.ee/ru/kontakty#faq",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://www.renoveerikodu.ee/ru/kontakty#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Как быстро вы отвечаете на запросы?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Срок ответа зависит от очереди работ и подробности запроса. Фотографии, размеры и местоположение помогают быстрее понять, нужен ли осмотр объекта."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли составить предложение по фотографиям?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для небольших работ можно дать предварительную оценку по фотографиям и описанию. Более сложные объекты требуют подробного осмотра."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли заказать несколько услуг одновременно?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, заказ нескольких связанных работ помогает лучше спланировать их последовательность и сократить простои на объекте."
+          }
+        }
+      ]
     }
   ]
 }

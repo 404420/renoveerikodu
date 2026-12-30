@@ -36,7 +36,9 @@
 	<meta name="twitter:description" content="Parketi ja laminaadi paigaldus, aluspinna ettevalmistus, liistud ning üksikute täkete kohtparandus Tallinnas ja Harjumaal." />
 	<meta name="twitter:image" content="https://www.renoveerikodu.ee/images/parketi-paigaldus-tallinn-renoveeri-kodu.jpg" />
 
-<meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="stylesheet" href="/assets/css/main.min.css?v=20260913" />
+<meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="preload" as="image" href="/images/hero-mobile.webp" media="(max-width: 736px)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/hero-desktop.webp" media="(min-width: 737px)" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/main.min.css?v=20260913" />
 		<style>
 
 /* ===== GLOBAL RESPONSIVE FIX ===== */
@@ -277,7 +279,10 @@ img {
       "about": {
         "@id": "https://www.renoveerikodu.ee/#localbusiness"
       },
-      "inLanguage": "et"
+      "inLanguage": "et",
+      "mainEntity": {
+        "@id": "https://www.renoveerikodu.ee/parketipaigaldus#service"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -303,7 +308,10 @@ img {
       "name": "Parketitööd Tallinnas ja Harjumaal",
       "description": "Parketi ja laminaatpõranda paigaldus, aluspinna ettevalmistus, liistud ning parketi täkete kohtparandus Tallinnas ja Harjumaal.",
       "provider": {
-        "@id": "https://www.renoveerikodu.ee/#localbusiness"
+        "@id": "https://www.renoveerikodu.ee/#localbusiness",
+        "@type": "GeneralContractor",
+        "legalName": "RK Meistrid OÜ",
+        "url": "https://www.renoveerikodu.ee/"
       },
       "areaServed": [
         "Tallinn",
@@ -352,6 +360,14 @@ img {
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Jah, teeme ka põrandaliistude ja üleminekuliistude paigalduse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kas liistud paigaldatakse kohe pärast parketti?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tavaliselt jah, kui seinad on valmis ja värv kuivanud. Kui seinaviimistlus jätkub, võib liistud paigaldada hiljem, et neid mitte kahjustada."
           }
         },
         {

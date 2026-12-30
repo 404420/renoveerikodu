@@ -20,6 +20,8 @@
 <meta name="twitter:image" content="https://www.renoveerikodu.ee/images/parketi-paigaldus-tallinn-renoveerikodu-elutuba.jpeg.optimized.webp">
 <link rel="preload" as="image" href="/images/parketi-paigaldus-tallinn-renoveerikodu-elutuba.jpeg.optimized.webp" fetchpriority="high">
 <link rel="icon" href="/favicon.ico">
+<link rel="preload" as="image" href="/images/hero-mobile.webp" media="(max-width: 736px)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/hero-desktop.webp" media="(min-width: 737px)" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/main.min.css?v=20261005">
 <link rel="stylesheet" href="/assets/css/performance.min.css?v=20261005">
 <noscript><link rel="stylesheet" href="/assets/css/noscript.css"></noscript>
@@ -148,7 +150,10 @@
       "url": "https://www.renoveerikodu.ee/korteri-remont/",
       "description": "Terviklik korteriremont alates töömahu planeerimisest ja ettevalmistusest kuni siseviimistluse ja tööde üleandmiseni.",
       "provider": {
-        "@id": "https://www.renoveerikodu.ee/#localbusiness"
+        "@id": "https://www.renoveerikodu.ee/#localbusiness",
+        "@type": "GeneralContractor",
+        "legalName": "RK Meistrid OÜ",
+        "url": "https://www.renoveerikodu.ee/"
       },
       "areaServed": [
         "Tallinn",
@@ -260,7 +265,11 @@
       ]
     },
     {
-      "@type": "HomeAndConstructionBusiness",
+      "@type": [
+        "LocalBusiness",
+        "HomeAndConstructionBusiness",
+        "GeneralContractor"
+      ],
       "@id": "https://www.renoveerikodu.ee/#localbusiness",
       "name": "Renoveeri Kodu",
       "legalName": "RK Meistrid OÜ",
@@ -279,6 +288,13 @@
         "@type": "ContactPoint",
         "telephone": "+37255515783",
         "email": "info@renoveerikodu.ee"
+      },
+      "logo": "https://www.renoveerikodu.ee/images/logo-256.webp",
+      "hasOfferCatalog": {
+        "@id": "https://www.renoveerikodu.ee/hinnakiri#offercatalog"
+      },
+      "parentOrganization": {
+        "@id": "https://www.renoveerikodu.ee/#organization"
       }
     },
     {

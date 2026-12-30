@@ -1,3 +1,8 @@
+# Search and retrieval: Googlebot, bingbot, OAI-SearchBot, Claude-SearchBot,
+# PerplexityBot and user-initiated fetchers follow the public rules below.
+# Model training: GPTBot and ClaudeBot retain the same public access.
+# Google-Extended is a separate product token, not Google Search.
+# A single wildcard group keeps every exclusion in force for all crawlers.
 User-agent: *
 Allow: /
 
@@ -9,6 +14,11 @@ Disallow: /cgi-bin/
 Disallow: /tmp/
 Disallow: /private/
 Disallow: /admin/
+Disallow: /admin$
+Disallow: /api/
+Disallow: /paneel$
+Disallow: /login$
+Disallow: /logout$
 
 # Block old WordPress paths
 Disallow: /wp-admin/

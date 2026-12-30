@@ -36,6 +36,17 @@ DirectoryIndex index.html index.php
 
 RewriteBase /
 
+# RK public canonical aliases (GET and HEAD only)
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^index/?$ https://www.renoveerikodu.ee/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^(en|ru)/index/?$ https://www.renoveerikodu.ee/$1/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^(korteri-remont|en/apartment-renovation|ru/remont-kvartir)/index/?$ https://www.renoveerikodu.ee/$1/ [R=301,L,NE]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^wpcpaigaldus(?:\.html)?/?$ https://www.renoveerikodu.ee/tehtudtood#wpc [R=301,L,NE]
+
+
 # Redirect known legacy pages before the generic index, extension and host rules.
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
 RewriteRule ^renoveerikodu(?:/index(?:\.(?:html|php))?)?/?$ https://www.renoveerikodu.ee/ [R=301,L,NE]

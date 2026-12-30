@@ -77,7 +77,8 @@
     {
       "@type": [
         "LocalBusiness",
-        "HomeAndConstructionBusiness"
+        "HomeAndConstructionBusiness",
+        "GeneralContractor"
       ],
       "@id": "https://www.renoveerikodu.ee/#localbusiness",
       "name": "Renoveeri Kodu",
@@ -104,7 +105,12 @@
       "parentOrganization": {
         "@id": "https://www.renoveerikodu.ee/#organization"
       },
-      "description": "Pakume renoveerimis-, siseviimistlus-, plaatimis-, fassaadi-, katuse- ja ehitustöid Tallinnas ning Harjumaal."
+      "description": "Pakume renoveerimis-, siseviimistlus-, plaatimis-, fassaadi-, katuse- ja ehitustöid Tallinnas ning Harjumaal.",
+      "identifier": "16541086",
+      "logo": "https://www.renoveerikodu.ee/images/logo-256.webp",
+      "hasOfferCatalog": {
+        "@id": "https://www.renoveerikodu.ee/hinnakiri#offercatalog"
+      }
     },
     {
       "@type": "Person",
@@ -163,6 +169,40 @@
       "url": "https://www.renoveerikodu.ee/images/elerilipping.jpg",
       "contentUrl": "https://www.renoveerikodu.ee/images/elerilipping.jpg",
       "caption": "Eleri Lipping - Renoveeri Kodu müügijuht"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.renoveerikodu.ee/kontakt#faq",
+      "inLanguage": "et",
+      "isPartOf": {
+        "@id": "https://www.renoveerikodu.ee/kontakt#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kui kiiresti vastate päringule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vastamise aeg sõltub tööde järjekorrast ja päringu täpsusest. Fotod, mõõdud ja asukoht aitavad kiiremini aru saada, kas töö vajab objekti ülevaatust."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kas hinnapakkumine tehakse fotode põhjal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Väiksemate tööde puhul saab esmase hinnangu anda fotode ja kirjelduse põhjal. Keerulisemad objektid vajavad täpsemat ülevaatust."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kas saab tellida mitu teenust korraga?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jah, mitme seotud töö tellimine aitab tööjärjekorda paremini planeerida ja vähendab seisakuid objektil."
+          }
+        }
+      ]
     }
   ]
 }

@@ -77,7 +77,8 @@
     {
       "@type": [
         "LocalBusiness",
-        "HomeAndConstructionBusiness"
+        "HomeAndConstructionBusiness",
+        "GeneralContractor"
       ],
       "@id": "https://www.renoveerikodu.ee/#localbusiness",
       "name": "Renoveeri Kodu",
@@ -104,7 +105,12 @@
       "parentOrganization": {
         "@id": "https://www.renoveerikodu.ee/#organization"
       },
-      "description": "We provide renovation, interior finishing, tiling, façade, roofing and construction services in Tallinn and Harju County."
+      "description": "We provide renovation, interior finishing, tiling, façade, roofing and construction services in Tallinn and Harju County.",
+      "identifier": "16541086",
+      "logo": "https://www.renoveerikodu.ee/images/logo-256.webp",
+      "hasOfferCatalog": {
+        "@id": "https://www.renoveerikodu.ee/hinnakiri#offercatalog"
+      }
     },
     {
       "@type": "Person",
@@ -163,6 +169,40 @@
       "url": "https://www.renoveerikodu.ee/images/elerilipping.jpg",
       "contentUrl": "https://www.renoveerikodu.ee/images/elerilipping.jpg",
       "caption": "Eleri Lipping - Sales manager at Renoveeri Kodu"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.renoveerikodu.ee/en/contact#faq",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://www.renoveerikodu.ee/en/contact#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How quickly do you respond to enquiries?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Response time depends on our work schedule and how detailed the enquiry is. Photos, dimensions and location help us understand more quickly whether a site inspection is needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you prepare a quote from photos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For smaller jobs, we can give an initial estimate based on photos and a description. More complex properties need a more detailed inspection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I order several services at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Ordering several related services helps us plan the sequence of work better and reduces downtime on site."
+          }
+        }
+      ]
     }
   ]
 }

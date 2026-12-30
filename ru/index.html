@@ -48,12 +48,21 @@
       "logo": "https://www.renoveerikodu.ee/images/RKMeistrid_logo.png",
       "email": "info@renoveerikodu.ee",
       "telephone": "+37255515783",
-      "identifier": "16541086"
+      "identifier": "16541086",
+      "legalName": "RK Meistrid OÜ",
+      "areaServed": [
+        "Tallinn",
+        "Harjumaa"
+      ],
+      "location": {
+        "@id": "https://www.renoveerikodu.ee/#localbusiness"
+      }
     },
     {
       "@type": [
         "LocalBusiness",
-        "HomeAndConstructionBusiness"
+        "HomeAndConstructionBusiness",
+        "GeneralContractor"
       ],
       "@id": "https://www.renoveerikodu.ee/#localbusiness",
       "name": "Renoveeri Kodu",
@@ -80,7 +89,12 @@
       "parentOrganization": {
         "@id": "https://www.renoveerikodu.ee/#organization"
       },
-      "description": "Мы выполняем ремонт, внутреннюю отделку, укладку плитки, фасадные, кровельные и строительные работы в Таллинне и Харьюмаа."
+      "description": "Мы выполняем ремонт, внутреннюю отделку, укладку плитки, фасадные, кровельные и строительные работы в Таллинне и Харьюмаа.",
+      "identifier": "16541086",
+      "logo": "https://www.renoveerikodu.ee/images/logo-256.webp",
+      "hasOfferCatalog": {
+        "@id": "https://www.renoveerikodu.ee/hinnakiri#offercatalog"
+      }
     },
     {
       "@type": "WebSite",
@@ -124,6 +138,40 @@
       "url": "https://www.renoveerikodu.ee/images/logo-256.webp",
       "contentUrl": "https://www.renoveerikodu.ee/images/logo-256.webp",
       "caption": "Логотип Renoveeri Kodu"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.renoveerikodu.ee/ru/#faq",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://www.renoveerikodu.ee/ru/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Какие работы можно заказать в одном месте?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В одном месте можно заказать внутреннюю отделку, укладку плитки, малярные работы, монтаж гипсокартона и паркета, светодиодное освещение, демонтаж, фасадные и кровельные работы, а также сезонную уборку снега."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Вы работаете только в Таллинне?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Наш основной регион работы — Таллинн и Харьюмаа. Для крупных проектов мы также рассматриваем возможность работы в других регионах."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что нужно указать в запросе?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Добавьте описание работ, местоположение, примерные размеры, желаемый срок и, по возможности, фотографии. Это позволит быстрее оценить объём работ."
+          }
+        }
+      ]
     }
   ]
 }

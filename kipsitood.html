@@ -34,7 +34,9 @@
 	<meta name="twitter:description" content="Kipsitööd Tallinnas ja Harjumaal. Kipsseinte, kipslagede, vaheseinte ja kipsplaatide paigaldus koos korrektse viimistlusega." />
 	<meta name="twitter:image" content="https://www.renoveerikodu.ee/images/liuguks-vaheseina-karkassis.webp" />
 
-<meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="stylesheet" href="/assets/css/main.min.css?v=20260913" />
+<meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="preload" as="image" href="/images/hero-mobile.webp" media="(max-width: 736px)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/hero-desktop.webp" media="(min-width: 737px)" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/main.min.css?v=20260913" />
 		<style>
 
 /* ===== GLOBAL RESPONSIVE FIX ===== */
@@ -148,7 +150,10 @@ img {
       "about": {
         "@id": "https://www.renoveerikodu.ee/#localbusiness"
       },
-      "inLanguage": "et"
+      "inLanguage": "et",
+      "mainEntity": {
+        "@id": "https://www.renoveerikodu.ee/kipsitood#service"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -174,7 +179,10 @@ img {
       "name": "Kipsitööd Tallinnas ja Harjumaal",
       "description": "Kipsplaadi, vaheseinte, lagede ja siseehituse tööd Tallinnas ja Harjumaal.",
       "provider": {
-        "@id": "https://www.renoveerikodu.ee/#localbusiness"
+        "@id": "https://www.renoveerikodu.ee/#localbusiness",
+        "@type": "GeneralContractor",
+        "legalName": "RK Meistrid OÜ",
+        "url": "https://www.renoveerikodu.ee/"
       },
       "areaServed": [
         "Tallinn",
@@ -322,7 +330,7 @@ img {
   <p>Paigaldasime liugukse kasseti metallkarkassi ja lõikasime plaadid kaldlae järgi. Viimasel pildil on sein enne vuukide viimistlust.</p>
   <div class="rk-photos">
     <figure>
-      <a href="/images/liuguks-vaheseina-karkassis.webp"><img src="/images/liuguks-vaheseina-karkassis.webp" srcset="/images/liuguks-vaheseina-karkassis-576.webp 576w, /images/liuguks-vaheseina-karkassis.webp 1152w" sizes="(max-width: 736px) 90vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Avatud liuguks metallkarkassi sees enne kipsplaatide paigaldust" loading="eager" decoding="async"></a>
+      <a href="/images/liuguks-vaheseina-karkassis.webp"><img src="/images/liuguks-vaheseina-karkassis.webp" srcset="/images/liuguks-vaheseina-karkassis-576.webp 576w, /images/liuguks-vaheseina-karkassis.webp 1152w" sizes="(max-width: 736px) 90vw, (max-width: 1200px) 30vw, 384px" width="1152" height="1536" alt="Avatud liuguks metallkarkassi sees enne kipsplaatide paigaldust" loading="eager" fetchpriority="high" decoding="async"></a>
       <figcaption>Uks karkassi sees</figcaption>
     </figure>
     <figure>
@@ -393,6 +401,7 @@ img {
 
 								<section class="price-guide">
 <h2>Kipsitööde hinnad</h2>
+<p>Kipsplaadi paigaldus maksab alates 16 €/m². Uue vaheseina pakkumiseks saada seina pikkus ja kõrgus ning märgi ukseavade asukohad. Karkassi, isolatsiooni ja viimistluse mahu täpsustame eraldi. <a href="https://www.renoveerikodu.ee/hinnakiri">Vaata hinnakirja</a>.</p>
 <p>Kipsitööde hind sõltub karkassi mahust, plaaditüübist, niššidest, lagede kõrgusest ja sellest, kas töö sisaldab heliisolatsiooni või kommunikatsioonide peitmist. Hindamiseks on kasulik lisada mõõdud ja soovitud lahenduse kirjeldus.</p>
 <p>Hinnapäringu kiirendamiseks lisa võimalusel fotod, mõõdud, objekti asukoht ja soovitud tähtaeg. Nii saame paremini aru, kas töö vajab objektikülastust või saab esmase hinnangu anda kirjelduse põhjal.</p>
 </section>

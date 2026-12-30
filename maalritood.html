@@ -34,7 +34,9 @@
 	<meta name="twitter:description" content="Maalritööd Tallinnas ja Harjumaal. Seinte ja lagede värvimine, pahteldamine ning siseviimistlus korterites, majades ja äripindadel." />
 	<meta name="twitter:image" content="https://www.renoveerikodu.ee/images/maalritood-tallinn-seinte-varvimine-renoveeri-kodu.jpeg" />
 
-<meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="stylesheet" href="/assets/css/main.min.css?v=20260913" />
+<meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="preload" as="image" href="/images/hero-mobile.webp" media="(max-width: 736px)" fetchpriority="high">
+<link rel="preload" as="image" href="/images/hero-desktop.webp" media="(min-width: 737px)" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/main.min.css?v=20260913" />
 		<link rel="stylesheet" href="/assets/css/maalritood.css?v=20261008-products" />
 		<noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
 <link rel="stylesheet" href="/assets/css/performance.min.css?v=20260913">
@@ -54,7 +56,10 @@
       "about": {
         "@id": "https://www.renoveerikodu.ee/#localbusiness"
       },
-      "inLanguage": "et"
+      "inLanguage": "et",
+      "mainEntity": {
+        "@id": "https://www.renoveerikodu.ee/maalritood#service"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -80,7 +85,10 @@
       "name": "Maalritööd Tallinnas ja Harjumaal",
       "description": "Maalritööd, pahteldus, kruntimine ja siseviimistlus Tallinnas ja Harjumaal.",
       "provider": {
-        "@id": "https://www.renoveerikodu.ee/#localbusiness"
+        "@id": "https://www.renoveerikodu.ee/#localbusiness",
+        "@type": "GeneralContractor",
+        "legalName": "RK Meistrid OÜ",
+        "url": "https://www.renoveerikodu.ee/"
       },
       "areaServed": [
         "Tallinn",
@@ -256,7 +264,7 @@
 							<div class="inner">
 								<section class="service-intro">
 									<div class="center-image painting-header">
-										<img src="/images/maalritood-pais.webp" alt="Siledaks viimistletud heledad seinad ja täpsed laejooned päevavalgusega elutoas" width="1200" height="800" loading="eager" decoding="async">
+										<img src="/images/maalritood-pais.webp" alt="Siledaks viimistletud heledad seinad ja täpsed laejooned päevavalgusega elutoas" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async">
 									</div>
 <p class="geo-entity-summary">Maalritööde tulemuse määrab eelkõige aluspinna seisukord. Enne pakkumist vaatame üle paranduste, pahtelduse, lihvimise ja kruntimise vajaduse ning lepime kokku soovitud viimistlustaseme.</p>
 									<p>Maalritöö ei ole ainult värvi seinale kandmine. Kvaliteetne tulemus algab pragude, vuukide, kruvipeade, vana värvi ja aluspinna seisukorra hindamisest. Teeme maalritöid korterites, eramutes, büroodes ja äripindadel Tallinnas ning Harjumaal.</p>
@@ -322,6 +330,7 @@
 
 								<section class="price-guide">
 <h2>Maalritööde hinnad</h2>
+<p>Kahe värvikihi pealekandmine maksab alates 8 €/m². Kui sein vajab ka pahteldamist ja lihvimist, algab selle töö hind 9 €/m² ning kruntimine 4 €/m². Arvestame värvitava seina või lae pindala. <a href="https://www.renoveerikodu.ee/hinnakiri">Vaata tööde alghindu</a>.</p>
 <p>Maalritööde hind sõltub pinna seisukorrast. Lihtne värskendus on kiirem, kuid pragude parandamine, lauspahteldus, lihvimine, kruntimine ja mitme värvikihi tegemine muudavad töömahtu. Täpsemaks hinnaks saada fotod seintest ja lagedest.</p>
 <p>Hinnapäringu kiirendamiseks lisa võimalusel fotod, mõõdud, objekti asukoht ja soovitud tähtaeg. Nii saame paremini aru, kas töö vajab objektikülastust või saab esmase hinnangu anda kirjelduse põhjal.</p>
 </section>

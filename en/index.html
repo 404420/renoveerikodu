@@ -48,12 +48,21 @@
       "logo": "https://www.renoveerikodu.ee/images/RKMeistrid_logo.png",
       "email": "info@renoveerikodu.ee",
       "telephone": "+37255515783",
-      "identifier": "16541086"
+      "identifier": "16541086",
+      "legalName": "RK Meistrid OÜ",
+      "areaServed": [
+        "Tallinn",
+        "Harjumaa"
+      ],
+      "location": {
+        "@id": "https://www.renoveerikodu.ee/#localbusiness"
+      }
     },
     {
       "@type": [
         "LocalBusiness",
-        "HomeAndConstructionBusiness"
+        "HomeAndConstructionBusiness",
+        "GeneralContractor"
       ],
       "@id": "https://www.renoveerikodu.ee/#localbusiness",
       "name": "Renoveeri Kodu",
@@ -80,7 +89,12 @@
       "parentOrganization": {
         "@id": "https://www.renoveerikodu.ee/#organization"
       },
-      "description": "We provide renovation, interior finishing, tiling, façade, roofing and construction services in Tallinn and Harju County."
+      "description": "We provide renovation, interior finishing, tiling, façade, roofing and construction services in Tallinn and Harju County.",
+      "identifier": "16541086",
+      "logo": "https://www.renoveerikodu.ee/images/logo-256.webp",
+      "hasOfferCatalog": {
+        "@id": "https://www.renoveerikodu.ee/hinnakiri#offercatalog"
+      }
     },
     {
       "@type": "WebSite",
@@ -124,6 +138,40 @@
       "url": "https://www.renoveerikodu.ee/images/logo-256.webp",
       "contentUrl": "https://www.renoveerikodu.ee/images/logo-256.webp",
       "caption": "Renoveeri Kodu logo"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.renoveerikodu.ee/en/#faq",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://www.renoveerikodu.ee/en/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which services can I order in one place?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can order interior finishing, tiling, painting, drywall work, parquet installation, LED lighting solutions, demolition, façade work, roofing and seasonal snow removal in one place."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you only work in Tallinn?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our main service area is Tallinn and Harju County. For larger projects, we also consider work in other areas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I include in an enquiry?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Include a description of the work, the location, approximate dimensions, your preferred deadline and photos if possible. This helps us assess the scope of work more quickly."
+          }
+        }
+      ]
     }
   ]
 }

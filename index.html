@@ -48,12 +48,21 @@
       "logo": "https://www.renoveerikodu.ee/images/RKMeistrid_logo.png",
       "email": "info@renoveerikodu.ee",
       "telephone": "+37255515783",
-      "identifier": "16541086"
+      "identifier": "16541086",
+      "legalName": "RK Meistrid OÜ",
+      "areaServed": [
+        "Tallinn",
+        "Harjumaa"
+      ],
+      "location": {
+        "@id": "https://www.renoveerikodu.ee/#localbusiness"
+      }
     },
     {
       "@type": [
         "LocalBusiness",
-        "HomeAndConstructionBusiness"
+        "HomeAndConstructionBusiness",
+        "GeneralContractor"
       ],
       "@id": "https://www.renoveerikodu.ee/#localbusiness",
       "name": "Renoveeri Kodu",
@@ -80,7 +89,12 @@
       "parentOrganization": {
         "@id": "https://www.renoveerikodu.ee/#organization"
       },
-      "description": "Pakume renoveerimis-, siseviimistlus-, plaatimis-, fassaadi-, katuse- ja ehitustöid Tallinnas ning Harjumaal."
+      "description": "Pakume renoveerimis-, siseviimistlus-, plaatimis-, fassaadi-, katuse- ja ehitustöid Tallinnas ning Harjumaal.",
+      "identifier": "16541086",
+      "logo": "https://www.renoveerikodu.ee/images/logo-256.webp",
+      "hasOfferCatalog": {
+        "@id": "https://www.renoveerikodu.ee/hinnakiri#offercatalog"
+      }
     },
     {
       "@type": "WebSite",
@@ -124,6 +138,40 @@
       "url": "https://www.renoveerikodu.ee/images/logo-256.webp",
       "contentUrl": "https://www.renoveerikodu.ee/images/logo-256.webp",
       "caption": "Renoveeri Kodu logo"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.renoveerikodu.ee/#faq",
+      "inLanguage": "et",
+      "isPartOf": {
+        "@id": "https://www.renoveerikodu.ee/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Milliseid töid saab ühest kohast tellida?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ühest kohast saab tellida siseviimistlust, plaatimist, maalritöid, kipsitöid, parketi paigaldust, LED lahendusi, lammutustöid, fassaaditöid, katusetöid ja hooajalisi lumetöid."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kas töötate ainult Tallinnas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Peamine tööpiirkond on Tallinn ja Harjumaa. Suuremate tööde puhul vaatame võimaluse üle ka teistes piirkondades."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mida peaks päringusse kirjutama?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lisa töö kirjeldus, asukoht, ligikaudsed mõõdud, soovitud tähtaeg ja võimalusel fotod. Nii saab töömahtu kiiremini hinnata."
+          }
+        }
+      ]
     }
   ]
 }
