@@ -24,6 +24,7 @@
     estimate.textContent = cents > 0
       ? messages('prefix') + ' ' + currency.format(cents / 100)
       : messages('empty');
+    if (cents > 0) calculator.dispatchEvent(new Event('rk:estimate', { bubbles: true }));
   });
 
   calculator.addEventListener('input', () => {

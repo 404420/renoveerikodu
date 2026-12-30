@@ -1,0 +1,17 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/build-vercel-preview.mjs",
+  "outputDirectory": "_site",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}

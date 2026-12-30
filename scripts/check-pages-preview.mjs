@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const SITE = path.resolve(process.argv[2] ?? "_site");
-const PREFIX = `/${(process.argv[3] ?? "/renoveerikodu/").replace(/^\/+|\/+$/g, "")}/`;
+const prefixPath = (process.argv[3] ?? "/renoveerikodu/").replace(/^\/+|\/+$/g, "");
+const PREFIX = prefixPath ? "/" + prefixPath + "/" : "/";
 const errors = [];
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -31,8 +32,8 @@ for (const file of files) {
   if (!/<meta\b[^>]*name=["']robots["'][^>]*content=["']noindex, nofollow["']/i.test(html)) errors.push(`${relative}: preview is indexable`);
   for (const match of html.matchAll(/<(a|img|script|link|source)\b[^>]*>/gi)) {
     if (match[1].toLowerCase() === "link" && /\brel\s*=\s*(["'])(?:canonical|alternate)\1/i.test(match[0])) continue;
-    for (const attribute of match[0].matchAll(/\b(href|src|srcset)\s*=\s*(["'])(.*?)\2/gi)) {
-      const values = attribute[1].toLowerCase() === "srcset" && !attribute[3].startsWith("data:") ? attribute[3].split(",").map((item) => item.trim().split(/\s+/)[0]) : [attribute[3]];
+    for (const attribute of match[0].matchAll(/\b(href|src|srcset|imagesrcset)\s*=\s*(["'])(.*?)\2/gi)) {
+      const values = ["srcset", "imagesrcset"].includes(attribute[1].toLowerCase()) && !attribute[3].startsWith("data:") ? attribute[3].split(",").map((item) => item.trim().split(/\s+/)[0]) : [attribute[3]];
       for (const value of values) checkUrl(value, relative);
     }
   }
